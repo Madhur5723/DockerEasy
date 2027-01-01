@@ -40,6 +40,7 @@ body[data-ch="6"]{--ch-l:#0E7C9B;--ch-d:#5CCBE8}
 body[data-ch="7"]{--ch-l:#8A6A00;--ch-d:#E3B93C}
 body[data-ch="8"]{--ch-l:#4F8A10;--ch-d:#A9DC4B}
 body[data-ch="9"]{--ch-l:#B5179E;--ch-d:#F08AE0}
+body[data-ch="10"]{--ch-l:#A0522D;--ch-d:#E0A07A}
 body{--ch-soft:color-mix(in srgb,var(--ch) 13%,var(--surface))}
 
 *{box-sizing:border-box;margin:0}
@@ -54,13 +55,14 @@ h1{font:800 clamp(32px,5.6vw,56px)/1 var(--display);letter-spacing:-.02em;text-w
 h1 span{color:var(--ch);transition:color .3s}
 .lede{color:var(--muted);max-width:56ch;margin-top:10px;text-wrap:pretty}
 
-.chapters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:6px}
-@media (max-width:980px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chapters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:6px}
+@media (max-width:1100px){.chapters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .chap{--c:var(--ch-l);text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;transition:border-color .2s,background .2s}
 :root[data-theme="dark"] .chap,.chap{--c:var(--ch-l)}
-.chap[data-n="1"]{--c:#1D63ED}.chap[data-n="2"]{--c:#D4470C}.chap[data-n="3"]{--c:#0B8474}.chap[data-n="4"]{--c:#C2255C}.chap[data-n="5"]{--c:#6D4AD8}.chap[data-n="6"]{--c:#0E7C9B}.chap[data-n="7"]{--c:#8A6A00}.chap[data-n="8"]{--c:#4F8A10}.chap[data-n="9"]{--c:#B5179E}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chap[data-n="1"]{--c:#6BA3FF}:root:not([data-theme="light"]) .chap[data-n="2"]{--c:#FF9A62}:root:not([data-theme="light"]) .chap[data-n="3"]{--c:#3DD6C3}:root:not([data-theme="light"]) .chap[data-n="4"]{--c:#FF86B0}:root:not([data-theme="light"]) .chap[data-n="5"]{--c:#B7A0FF}:root:not([data-theme="light"]) .chap[data-n="6"]{--c:#5CCBE8}:root:not([data-theme="light"]) .chap[data-n="7"]{--c:#E3B93C}:root:not([data-theme="light"]) .chap[data-n="8"]{--c:#A9DC4B}:root:not([data-theme="light"]) .chap[data-n="9"]{--c:#F08AE0}}
-:root[data-theme="dark"] .chap[data-n="1"]{--c:#6BA3FF}:root[data-theme="dark"] .chap[data-n="2"]{--c:#FF9A62}:root[data-theme="dark"] .chap[data-n="3"]{--c:#3DD6C3}:root[data-theme="dark"] .chap[data-n="4"]{--c:#FF86B0}:root[data-theme="dark"] .chap[data-n="5"]{--c:#B7A0FF}:root[data-theme="dark"] .chap[data-n="6"]{--c:#5CCBE8}:root[data-theme="dark"] .chap[data-n="7"]{--c:#E3B93C}:root[data-theme="dark"] .chap[data-n="8"]{--c:#A9DC4B}:root[data-theme="dark"] .chap[data-n="9"]{--c:#F08AE0}
+.chap[data-n="1"]{--c:#1D63ED}.chap[data-n="2"]{--c:#D4470C}.chap[data-n="3"]{--c:#0B8474}.chap[data-n="4"]{--c:#C2255C}.chap[data-n="5"]{--c:#6D4AD8}.chap[data-n="6"]{--c:#0E7C9B}.chap[data-n="7"]{--c:#8A6A00}.chap[data-n="8"]{--c:#4F8A10}.chap[data-n="9"]{--c:#B5179E}.chap[data-n="10"]{--c:#A0522D}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chap[data-n="1"]{--c:#6BA3FF}:root:not([data-theme="light"]) .chap[data-n="2"]{--c:#FF9A62}:root:not([data-theme="light"]) .chap[data-n="3"]{--c:#3DD6C3}:root:not([data-theme="light"]) .chap[data-n="4"]{--c:#FF86B0}:root:not([data-theme="light"]) .chap[data-n="5"]{--c:#B7A0FF}:root:not([data-theme="light"]) .chap[data-n="6"]{--c:#5CCBE8}:root:not([data-theme="light"]) .chap[data-n="7"]{--c:#E3B93C}:root:not([data-theme="light"]) .chap[data-n="8"]{--c:#A9DC4B}:root:not([data-theme="light"]) .chap[data-n="9"]{--c:#F08AE0}:root:not([data-theme="light"]) .chap[data-n="10"]{--c:#E0A07A}}
+:root[data-theme="dark"] .chap[data-n="1"]{--c:#6BA3FF}:root[data-theme="dark"] .chap[data-n="2"]{--c:#FF9A62}:root[data-theme="dark"] .chap[data-n="3"]{--c:#3DD6C3}:root[data-theme="dark"] .chap[data-n="4"]{--c:#FF86B0}:root[data-theme="dark"] .chap[data-n="5"]{--c:#B7A0FF}:root[data-theme="dark"] .chap[data-n="6"]{--c:#5CCBE8}:root[data-theme="dark"] .chap[data-n="7"]{--c:#E3B93C}:root[data-theme="dark"] .chap[data-n="8"]{--c:#A9DC4B}:root[data-theme="dark"] .chap[data-n="9"]{--c:#F08AE0}:root[data-theme="dark"] .chap[data-n="10"]{--c:#E0A07A}
 .grp{grid-column:1/-1;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:8px 2px 0}.grp:first-child{margin-top:0}
 .chap small{font:600 12px var(--mono);color:var(--c)}
 .chap b{font:600 18px/1.15 var(--display)}
@@ -229,6 +231,25 @@ footer{margin-top:24px;color:var(--muted);font-size:13px}
 .zone.node2{border:1.6px dashed var(--line2);background:color-mix(in srgb,var(--muted) 4%,var(--surface))}
 .ln .mu{stroke:var(--line2)}
 .pod.tiny b{font-size:10px}.pod.tiny small{font-size:9.5px}.pod.tiny .ico{width:16px;height:16px}.svc.tiny b{font-size:10.5px}.svc.tiny small{font-size:10px}.svc.tiny .ico{width:18px;height:18px}
+
+:root{--r-type:#1D63ED;--r-name:#0E7C9B;--r-label:#12805A;--r-sel:#C2255C;--r-img:#6D4AD8;--r-port:#D4470C;--r-lim:#B7791F;--r-probe:#0B8474;--r-safe:#C23650;--r-cfg:#4F5BD5;--r-grp:#6B7C93;--r-vol:#A0522D;--r-tpl:#3F6C9B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--r-type:#6BA3FF;--r-name:#5CCBE8;--r-label:#3DD49A;--r-sel:#FF86B0;--r-img:#B7A0FF;--r-port:#FF9A62;--r-lim:#F5B94A;--r-probe:#3DD6C3;--r-safe:#FF7A90;--r-cfg:#9DA8FF;--r-grp:#9AA9BD;--r-vol:#E0A07A;--r-tpl:#8FB4DD}}
+:root[data-theme="dark"]{--r-type:#6BA3FF;--r-name:#5CCBE8;--r-label:#3DD49A;--r-sel:#FF86B0;--r-img:#B7A0FF;--r-port:#FF9A62;--r-lim:#F5B94A;--r-probe:#3DD6C3;--r-safe:#FF7A90;--r-cfg:#9DA8FF;--r-grp:#9AA9BD;--r-vol:#E0A07A;--r-tpl:#8FB4DD}
+.r-type{--rc:var(--r-type)}.r-name{--rc:var(--r-name)}.r-label{--rc:var(--r-label)}.r-sel{--rc:var(--r-sel)}.r-img{--rc:var(--r-img)}.r-port{--rc:var(--r-port)}.r-lim{--rc:var(--r-lim)}.r-probe{--rc:var(--r-probe)}.r-safe{--rc:var(--r-safe)}.r-cfg{--rc:var(--r-cfg)}.r-grp{--rc:var(--r-grp)}.r-vol{--rc:var(--r-vol)}.r-tpl{--rc:var(--r-tpl)}
+.r-verb{--rc:var(--r-type)}.r-thing{--rc:var(--r-probe)}.r-cn{--rc:var(--r-img)}.r-flag{--rc:var(--r-port)}.r-val{--rc:var(--r-sel)}.r-file{--rc:var(--r-lim)}.r-tool,.r-sep{--rc:var(--r-grp)}
+.term .k{color:#8FB8FF}.term .v{color:#FFD479}
+.yr{display:flex;align-items:center;padding:0 6px 0 10px;border-left:3px solid var(--rc);border-radius:7px;font:10.5px/1.3 var(--mono)}
+.yc{white-space:pre;min-width:0}
+.yfl{background:color-mix(in srgb,var(--warn) 24%,transparent);border-radius:9px}
+.an{padding:3px 9px 3px 8px;font-size:11px;line-height:1.2;border-left:4px solid var(--rc);border-radius:9px;gap:8px}
+.an .rt{flex:none;width:58px;text-align:center;font:700 8.5px var(--mono);letter-spacing:.05em;padding:2px 0;border-radius:5px;background:color-mix(in srgb,var(--rc) 16%,transparent);color:var(--rc)}
+.sticky{background:#FFE58A;color:#3a2f00;font:600 11px var(--mono);padding:3px 8px;border-radius:3px;box-shadow:0 2px 5px rgba(0,0,0,.25);text-align:center;white-space:nowrap}
+.cmdx{flex-direction:column;align-items:flex-start!important;justify-content:flex-start;gap:8px;padding:8px 12px}
+.cx{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:flex-start;width:100%}
+.tk{display:flex;flex-direction:column;align-items:center;gap:3px}
+.tk code{font:600 11.5px var(--mono);padding:4px 8px;border-radius:7px;background:color-mix(in srgb,var(--rc) 13%,var(--surface));border:1.5px solid var(--rc);color:var(--ink);white-space:nowrap}
+.tk small{font:10.5px/1.15 var(--body);color:var(--muted);text-align:center;white-space:normal;max-width:170px}
+.cdo{font-size:13px;line-height:1.3}
 /* animations */
 .a{animation:var(--fx) var(--t,.6s) cubic-bezier(.2,.9,.3,1.15) var(--d,0s) backwards}
 .fx-pop{--fx:fxpop}.fx-fade{--fx:fxfade}.fx-up{--fx:fxup}.fx-down{--fx:fxdown}.fx-left{--fx:fxleft}.fx-right{--fx:fxright}
@@ -269,7 +290,7 @@ footer{margin-top:24px;color:var(--muted);font-size:13px}
   <header>
     <div>
       <h1>Docker &amp; Kubernetes, <span>made simple</span></h1>
-      <p class="lede">Nine short animated chapters. Start with Docker (commands, Dockerfiles, Compose, Buildx), then move on to Kubernetes (Pods, Deployments, Services, ConfigMap, StatefulSet). Watch each scene, read one plain sentence, copy the commands.</p>
+      <p class="lede">Ten short animated chapters. Start with Docker (commands, Dockerfiles, Compose, Buildx), then Kubernetes: the basics first, then Pods, Deployments, Services, ConfigMap and StatefulSet, with every YAML line and every command explained. Watch each scene, read one plain sentence, copy the commands.</p>
     </div>
   </header>
 
@@ -1241,6 +1262,540 @@ const CH = [
  ] }
 ];
 
+
+/* ================= easy-explanation additions (Kubernetes) ================= */
+const ROLE = { type: 'TYPE', name: 'NAME', label: 'LABEL', sel: 'SELECTOR', img: 'IMAGE', port: 'PORT', lim: 'SIZE', probe: 'HEALTH', safe: 'SAFETY', cfg: 'SETTING', grp: 'GROUP', vol: 'STORAGE', tpl: 'TEMPLATE' };
+const R = (code, role, text) => [code, role, text];
+const PRE = (html, fs) => `<div style="display:flex;align-items:center;height:100%"><div style="font:${fs}px/1.5 var(--mono);white-space:pre">${html}</div></div>`;
+function colorize(l) {
+  const t = l.trim();
+  if (t.startsWith('#') || t.startsWith('(') || t.startsWith('…') && !t.includes(':')) return `<span class="dim">${esc(l)}</span>`;
+  const m = l.match(/^(\s*(?:- )?)([^:#]+?):(\s.*|$)/);
+  if (m) return esc(m[1]) + `<span class="k">${esc(m[2])}</span>:` + (m[3].trim() ? `<span class="v">${esc(m[3])}</span>` : '');
+  return `<span class="v">${esc(l)}</span>`;
+}
+function YML(title, part, rows, o = {}) {
+  const n = rows.length, rh = Math.min(46, Math.floor(318 / n)), y0 = 44, st = o.st || 2.3;
+  const ind = Math.min(...rows.flatMap(r => r[0].split('\n').filter(l => l.trim()).map(l => l.match(/^ */)[0].length)));
+  const ded = s => s.split('\n').map(l => l.slice(Math.min(ind, l.match(/^ */)[0].length))).join('\n');
+  return {
+    t: title, dur: Math.ceil(n * st + 4), p: o.p, cmds: o.cmds || [],
+    draw() {
+      let h = T(10, 13, 500, esc(part), { c: 'mono sm mute', d: .1 });
+      rows.forEach((r, i) => {
+        const y = y0 + i * rh, d = +(.5 + i * st).toFixed(2), multi = r[0].includes('\n');
+        h += E(6, y - 2, 626, rh - 1, 'yfl', '', { d, t: st * .9, fx: 'blip' });
+        h += E(8, y, 318, rh - 5, 'term yr r-' + r[1], '<div class="yc">' + ded(r[0]).split('\n').map(colorize).join('\n') + '</div>', { d, t: .6, fx: 'type', s: multi ? 'font-size:9.6px;line-height:1.25' : '' });
+        h += E(332, y, 298, rh - 5, 'card an r-' + r[1], `<span class="rt">${ROLE[r[1]]}</span><span>${r[2]}</span>`, { d: d + .45, fx: 'left' });
+      });
+      return h;
+    }
+  };
+}
+/* ---- command breakdown ---- */
+function CMDX(title, cmds, o = {}) {
+  const wid = c => c.tk.reduce((a, t) => a + t[1].length * 7 + 24, 0) + 8 * (c.tk.length - 1);
+  const hts = cmds.map(c => 52 + 64 * Math.ceil(wid(c) / 590));
+  const gap = 6; let y = 6, tcur = .3; const tl = [];
+  let total = 0; hts.forEach(x => total += x + gap);
+  const scale = total > 384 ? (384 - gap * cmds.length) / (total - gap * cmds.length) : 1;
+  return {
+    t: title, p: o.p, cmds: cmds.map(c => c.copy || c.tk.map(t => t[1]).join(' ')),
+    dur: Math.ceil(cmds.reduce((a, c) => a + c.tk.length * .6 + 3.2, .3) + 3),
+    draw() {
+      let h = ''; let yy = 6, tt = .3;
+      cmds.forEach((c, i) => {
+        const bh = Math.floor(hts[i] * scale);
+        const toks = c.tk.map((t, j) => `<span class="tk r-${t[0]} a fx-pop" style="--d:${(tt + .2 + j * .6).toFixed(2)}s"><code>${esc(t[1])}</code><small>${t[2] || ''}</small></span>`).join('');
+        const dd = (tt + .2 + c.tk.length * .6 + .2).toFixed(2);
+        h += E(8, yy, 624, bh, 'card cmdx', `<div class="cx">${toks}</div><div class="cdo a fx-up" style="--d:${dd}s"><b>Does:</b> ${c.does}</div>`, { d: tt, fx: 'fade' });
+        yy += bh + gap; tt += c.tk.length * .6 + 3.2;
+      });
+      return h;
+    }
+  };
+}
+const K = (t, label) => ['tool', t || 'kubectl', label || 'the program'];
+
+/* ============ START HERE chapter ============ */
+const START = { n: 'Start', name: 'Start here', blurb: 'Six pictures first: the words, YAML, labels, selectors and kubectl.', scenes: [
+  { t: 'Kubernetes in six pictures', dur: 22,
+    p: 'Six words are enough to start. A cluster is a team of computers. Pods are boxes that run your app. A Deployment keeps the boxes alive, a Service gives them one address, and a ConfigMap holds their settings.',
+    cmds: [],
+    draw() {
+      const Cs = [[IC.cloud, 'Cluster', 'A team of computers working together'], [IC.server, 'Node', 'One computer in that team'], [IC.hex, 'Pod', 'A small box that runs your app'], [IC.gear, 'Deployment', 'A manager: “keep 3 boxes running”'], [IC.net, 'Service', 'One phone number that reaches the boxes'], [IC.file, 'ConfigMap', 'A settings sheet the app can read']];
+      return Cs.map((c, i) => E(10 + (i % 3) * 210, 12 + Math.floor(i / 3) * 193, 200, 182, 'card col', `<div class="ic big">${c[0]}</div><b style="font-size:19px">${c[1]}</b><small style="font-size:13px;line-height:1.3">${c[2]}</small>`, { d: .5 + i * 1.7, fx: 'pop' })).join('');
+    } },
+  { t: 'YAML in one minute', dur: 28,
+    p: 'Kubernetes files are written in YAML. It is only three ideas: key: value pairs, spaces that show what is inside what, and dashes that start list items.',
+    cmds: [],
+    draw() {
+      const rows = [
+        ['<span class="k">name</span>: <span class="v">catalog</span>', '<b>key: value</b>', 'Left of the colon is the question (the key). Right of it is the answer (the value). Always one space after the colon.'],
+        ['<span class="k">metadata</span>:\n  <span class="k">name</span>: <span class="v">catalog</span>\n  <span class="k">labels</span>:\n    <span class="k">app</span>: <span class="v">catalog</span>', '<b>Spaces mean “inside”</b>', 'Two spaces deeper = “this belongs to the line above”. name and labels are inside metadata. app is inside labels. Never use the Tab key.'],
+        ['<span class="k">containers</span>:\n  - <span class="k">name</span>: <span class="v">web</span>\n  - <span class="k">name</span>: <span class="v">helper</span>', '<b>A dash is one list item</b>', 'Each dash starts a new item. This example Pod has two containers. The real files in this course have one.']];
+      return rows.map((r, i) => {
+        const y = 12 + i * 130;
+        return E(10, y, 236, 118, 'term', PRE(r[0], 12.5), { d: .3 + i * 8, fx: 'fade' }) +
+          SVG(AR(248, y + 59, 276, y + 59, 1 + i * 8, 'ch', .4)) +
+          E(280, y, 350, 118, 'card', `<span><b style="font-size:16px">${r[1].replace(/<\/?b>/g, '')}</b><small style="font-size:13px;line-height:1.35;margin-top:4px">${r[2]}</small></span>`, { d: 1.6 + i * 8, fx: 'left' });
+      }).join('');
+    } },
+  { t: 'Every file has four big parts', dur: 30,
+    p: 'Almost every Kubernetes file starts the same way: apiVersion, kind, metadata, spec. Think of an order form: which form, what you are ordering, its name tag, and what you want.',
+    cmds: [],
+    draw() {
+      const L = [['apiVersion: v1', 'type', 12, 58], ['kind: Pod', 'type', 74, 46], ['metadata:\n  name: catalog-pod', 'name', 124, 76], ['spec:\n  containers:\n    - name: catalog', 'cfg', 204, 120]];
+      const Tx = ['Which edition of the language. Pod, Service, ConfigMap: v1. Deployment, StatefulSet: apps/v1.', 'WHAT are we making? A Pod, a Deployment, a Service…', 'The name tag. Its name, and its labels (sticky notes) also live here.', 'The wish list: what we WANT. For a Pod: which containers to run, and how.'];
+      const Hd = ['VERSION', 'KIND', 'METADATA', 'SPEC'];
+      let h = '';
+      L.forEach((l, i) => {
+        h += E(10, l[2], 270, l[3], 'term yr r-' + l[1], '<div class="yc">' + l[0].split('\n').map(colorize).join('\n') + '</div>', { d: .4 + i * 4.5, fx: 'type', t: .6, s: 'font-size:12px;line-height:1.5' });
+        h += E(290, l[2], 340, l[3], 'card an r-' + l[1], `<span class="rt">${Hd[i]}</span><span style="font-size:12px">${Tx[i]}</span>`, { d: 1 + i * 4.5, fx: 'left' });
+      });
+      h += C(10, 336, 620, 50, `<span class="ico">${IC.file}</span><b>Like an order form: which form · what you order · its name tag · what you want.</b>`, { c: 'acc', d: 19 });
+      return h;
+    } },
+  { t: 'Labels: sticky notes', dur: 26,
+    p: 'A label is a sticky note you stick on something. It has a key (the heading) and a value (what is written). You choose the words. Kubernetes does not care what they are; they only matter when something searches by them.',
+    cmds: [],
+    draw() {
+      let h = E(10, 14, 220, 112, 'term', PRE(['metadata:', '  labels:', '    app: catalog'].map(colorize).join('\n'), 12), { d: .3, fx: 'fade' });
+      h += POD(380, 14, 240, 'catalog-pod-1', { sub: 'Running', d: 1.8 }) + POD(380, 84, 240, 'catalog-pod-2', { sub: 'Running', d: 2.2 }) + POD(380, 154, 240, 'orders-pod', { sub: 'Running', d: 2.6 });
+      h += E(540, 2, 96, 24, 'sticky', 'app: catalog', { d: 4, fx: 'pop', s: 'transform:rotate(-4deg)' }) + E(540, 72, 96, 24, 'sticky', 'app: catalog', { d: 4.6, fx: 'pop', s: 'transform:rotate(3deg)' }) + E(540, 142, 96, 24, 'sticky', 'app: orders', { d: 5.2, fx: 'pop', s: 'transform:rotate(-3deg)' });
+      h += SVG(AR(230, 70, 380, 44, 3, 'ch', .6));
+      h += T(10, 140, 220, 'labels go under metadata', { c: 'sm mute', d: 3.4 });
+      const X = [['KEY', 'app', 'The heading on the note. Tells what kind of note it is.'], ['VALUE', 'catalog', 'What is written on the note.'], ['YOURS', 'any words', 'You invent them. Kubernetes never checks. They matter only when someone searches.']];
+      X.forEach((x, i) => h += E(10 + i * 210, 240, 200, 144, 'card col acc', `<span class="pill ac">${x[0]}</span><b class="mono" style="font-size:18px">${x[1]}</b><small style="font-size:12.5px;line-height:1.3">${x[2]}</small>`, { d: 8 + i * 4, fx: 'up' }));
+      return h;
+    } },
+  { t: 'Selectors: search by sticky note', dur: 32,
+    p: 'A selector is a search. The Service says “find every Pod that has the note app: catalog”. Pods with that label get connected, others are ignored. A new Pod with the same label joins by itself.',
+    cmds: [],
+    draw() {
+      let h = SVC(190, 8, 260, 'catalog-service', 'selector: app: catalog', { h: 64, d: .3 });
+      const P = [['catalog-pod-1', 'app: catalog', 1], ['catalog-pod-2', 'app: catalog', 1], ['catalog-pod-3', 'app: catalog', 1], ['orders-pod', 'app: orders', 0]];
+      P.forEach((p, i) => h += POD(8 + i * 158, 150, 142, p[0], { sub: p[1], h: 62, tone: p[2] ? '' : 'dim', d: 1.2 + i * .4, c: 'tiny' }));
+      h += SVG([0, 1, 2].map(i => AR(320, 72, 79 + i * 158, 150, 4 + i * .5, 'ch', .6)).join('') + AR(320, 72, 79 + 3 * 158, 150, 6, 'mu', .6));
+      h += E(482, 118, 140, 24, 'pill r a fx-pop', `${IC.x} not a match`, { d: 7, s: 'font-size:11px' });
+      h += E(8, 236, 288, 86, 'term', PRE(`<span class="dim"># the Pod says:</span>\n${colorize('labels:')}\n${colorize('  app: catalog')}`, 11.5), { d: 9, fx: 'up' });
+      h += E(344, 236, 288, 86, 'term', PRE(`<span class="dim"># the Service searches:</span>\n${colorize('selector:')}\n${colorize('  app: catalog')}`, 11.5), { d: 10, fx: 'up' });
+      h += E(298, 256, 44, 44, 'pill g', '=', { d: 11.2, fx: 'pop', s: 'font-size:22px;border-radius:50%' });
+      h += T(8, 330, 624, 'Same words on both sides = connected. Different words = ignored.', { c: 'ctr b', d: 13 });
+      h += T(8, 354, 624, 'Add a new Pod with app: catalog and it joins by itself. No edits needed.', { c: 'ctr sm mute', d: 14.6 });
+      return h;
+    } },
+  { t: 'kubectl: how to read any command', dur: 34,
+    p: 'kubectl is the remote control for Kubernetes. Every command follows one recipe: kubectl, then an action, then the thing, then its name, then optional extras. Learn eight actions and you can read most commands.',
+    cmds: ['kubectl get pods -o wide'],
+    draw() {
+      const tk = [['tool', 'kubectl', 'the program'], ['verb', 'get', 'the action'], ['thing', 'pods', 'the thing'], ['flag', '-o wide', 'an option']];
+      let h = E(8, 10, 624, 104, 'card cmdx', `<div class="cx" style="justify-content:center;gap:16px">${tk.map((t, j) => `<span class="tk r-${t[0]} a fx-pop" style="--d:${.5 + j * .9}s"><code style="font-size:18px;padding:7px 12px">${t[1]}</code><small style="font-size:12.5px">${t[2]}</small></span>`).join('')}</div>`, { d: .2, fx: 'fade' });
+      const A = [['apply', 'create or update from a file'], ['get', 'show a list'], ['describe', 'show full details'], ['logs', 'show what the app printed'], ['exec', 'run a command inside'], ['port-forward', 'open a tunnel to your laptop'], ['scale', 'change how many Pods'], ['delete', 'remove it']];
+      A.forEach((a, i) => h += E(8 + (i % 4) * 158, 126 + Math.floor(i / 4) * 86, 148, 76, 'card col', `<b class="mono" style="font-size:14px;color:var(--r-type)">${a[0]}</b><small style="font-size:12px;line-height:1.25">${a[1]}</small>`, { d: 5 + i * 1.6, fx: 'up' }));
+      h += E(8, 306, 624, 78, 'card', `<span style="font-size:13px;line-height:1.4;width:100%;text-align:center"><b>The recipe:</b> kubectl <b class="mono" style="color:var(--r-type)">ACTION</b> <b class="mono" style="color:var(--r-probe)">THING</b> <b class="mono" style="color:var(--r-img)">NAME</b> <b class="mono" style="color:var(--r-port)">-OPTIONS</b><br><span style="color:var(--muted)">Example: kubectl delete pod catalog-pod</span></span>`, { c: 'acc', d: 19, fx: 'up' });
+      return h;
+    } }
+] };
+
+/* ============ Pods ============ */
+const F_POD = '01_catalog_pod.yaml';
+const SC_PODY = [
+  YML('Pod file, part 1: the name tag', F_POD + ' · part 1 of 4', [
+    R('apiVersion: v1', 'type', 'Which edition of the Kubernetes language to use. Pods use v1.'),
+    R('kind: Pod', 'type', 'WHAT we are making: one Pod, a box for our app.'),
+    R('metadata:', 'grp', 'Everything under this line is the name tag: its name and its labels.'),
+    R('  name: catalog-pod', 'name', 'The Pod’s name. Commands use it, like kubectl logs catalog-pod.'),
+    R('  labels:', 'grp', 'Sticky notes we stick on this Pod.'),
+    R('    app: catalog', 'label', 'One sticky note: key app, value catalog. Others can find this Pod by it.'),
+    R('spec:', 'grp', 'The wish list. Everything under this line says what we want the Pod to do.')
+  ], { p: 'The top of every file says what it is (kind), its name, and its sticky notes (labels). Then spec starts the wish list.' }),
+  YML('Pod file, part 2: the container', F_POD + ' · part 2 of 4', [
+    R('  containers:', 'grp', 'The boxes inside the Pod. It is a list, so each item starts with a dash.'),
+    R('    - name: catalog', 'name', 'The dash starts item 1. This container is called catalog.'),
+    R('      image: "…/catalog:1.3.0"', 'img', 'Which app to run. After the colon is the tag: the version, 1.3.0.'),
+    R('      ports:', 'grp', 'The doors this container listens on.'),
+    R('        - name: http', 'name', 'Door 1 is nicknamed http.'),
+    R('          containerPort: 8080', 'port', 'The app listens on door number 8080 inside the container.'),
+    R('          protocol: TCP', 'port', 'Normal web traffic uses TCP.')
+  ], { p: 'An image is the packaged app. name:tag means “this app, this version”. A port is the door number the app listens on. (The real image path is longer; it is shortened here.)' }),
+  YML('Pod file, part 3: how much to use', F_POD + ' · part 3 of 4', [
+    R('      resources:', 'grp', 'How much computer power this container may use.'),
+    R('        limits:', 'lim', 'The ceiling. It can never use more than this.'),
+    R('          cpu: "200m"', 'lim', 'CPU limit: 200m = 0.2 of one CPU core (m means thousandths).'),
+    R('          memory: "256Mi"', 'lim', 'Memory limit: about 256 megabytes. Go over it and the container is stopped.'),
+    R('        requests:', 'lim', 'The minimum we ask for. Kubernetes reserves this before it starts.'),
+    R('          cpu: "100m"', 'lim', 'Reserve 0.1 of a CPU core.'),
+    R('          memory: "128Mi"', 'lim', 'Reserve about 128 megabytes.')
+  ], { p: 'Requests are the minimum we ask for. Limits are the maximum allowed. Like a desk: one is always kept for you (request), and there is a line you may not cross (limit).' }),
+  YML('Pod file, part 4: the health check', F_POD + ' · part 4 of 4', [
+    R('      readinessProbe:', 'probe', 'A health check. Kubernetes asks: “are you ready for visitors?”'),
+    R('        httpGet:', 'probe', 'It asks by visiting a web address (an HTTP GET).'),
+    R('          path: /health', 'probe', 'The address to visit: /health. A healthy app answers 200 OK.'),
+    R('          port: 8080', 'port', 'Visit it on door 8080.')
+  ], { p: 'Until /health answers OK, the Pod shows 0/1 and gets no visitors. When it answers, it turns 1/1 Ready.' })
+];
+const SC_PODC = [
+  CMDX('Commands explained: apply and get', [
+    { tk: [K(), ['verb', 'apply', 'create or update'], ['flag', '-f', 'from a file'], ['file', '01_catalog_pod.yaml', 'the file to read']], does: 'Sends the file to the cluster. Kubernetes reads the wish list and makes the Pod. It prints pod/catalog-pod created.' },
+    { tk: [K(), ['verb', 'get', 'show a list'], ['thing', 'pods', 'of Pods']], does: 'Lists every Pod with its name, readiness and status.' },
+    { tk: [K(), ['verb', 'get', 'show a list'], ['thing', 'pods', 'of Pods'], ['flag', '-o wide', 'output: more columns']], does: 'The same list plus extra columns: the Pod’s IP address and the Node (computer) it runs on.' }
+  ], { p: 'apply reads your file and makes it true. get shows what exists right now. Add -o wide when you want more detail.' }),
+  {
+    t: 'Reading the output of kubectl get pods', dur: 30,
+    p: 'Five columns tell you everything at a glance. Healthy looks like READY 1/1 and STATUS Running.',
+    cmds: ['kubectl get pods'],
+    draw() {
+      const cc = ['#8FB8FF', '#5BD6A5', '#FFD479', '#FF9A62', '#F08AE0'];
+      const sp = (i, t) => `<span style="color:${cc[i]}">${t}</span>`;
+      const cols = [['NAME', 'catalog-pod', 14], ['READY', '1/1', 8], ['STATUS', 'Running', 10], ['RESTARTS', '0', 11], ['AGE', '25s', 4]];
+      const head = cols.map((c, i) => sp(i, c[0].padEnd(c[2]))).join(''), row = cols.map(c => c[1].padEnd(c[2])).join('');
+      let h = E(10, 12, 620, 76, 'term', PRE(`${head}\n${row}`, 12.5), { d: .2, fx: 'fade' });
+      const X = [['NAME', 'The Pod’s name, from metadata: name in the file.'], ['READY', '1/1 = containers ready / containers in the Pod. 0/1 means the health check has not passed yet.'], ['STATUS', 'The stage it is in. Pending (waiting to start) then Running.'], ['RESTARTS', 'How many times the container crashed and was restarted. 0 is happy.'], ['AGE', 'How long ago the Pod was created.']];
+      X.forEach((x, i) => h += E(10 + (i % 3) * 210, 100 + Math.floor(i / 3) * 102, 200, 94, 'card an', `<span style="display:block"><b style="color:${cc[i]};filter:brightness(.85)">${x[0]}</b><br><span style="font-size:11.5px;line-height:1.25">${x[1]}</span></span>`, { d: 2 + i * 2.4, fx: 'up', s: `border-left:4px solid ${cc[i]}` }));
+      h += E(430, 202, 200, 94, 'card an', `<span style="display:block"><b>Other STATUS words</b><br><span style="font-size:11.5px;line-height:1.25">ContainerCreating: starting up. CrashLoopBackOff: keeps crashing. Error: failed.</span></span>`, { d: 14.6, fx: 'up', s: 'border-left:4px solid var(--warn)' });
+      h += C(10, 312, 620, 70, `<span class="ico">${IC.check}</span><b>Healthy = READY 1/1 and STATUS Running and RESTARTS 0.</b>`, { c: 'goodc', d: 17 });
+      return h;
+    }
+  }
+];
+const SC_PODC2 = CMDX('Commands explained: describe, logs, exec', [
+  { tk: [K(), ['verb', 'describe', 'show full details'], ['thing', 'pod', 'one Pod'], ['cn', 'catalog-pod', 'its name']], does: 'Prints the whole story of the Pod: image, probes, size, and the Events list at the bottom. Your first stop when something is wrong.' },
+  { tk: [K(), ['verb', 'logs', 'what the app printed'], ['flag', '-f', 'follow: keep watching'], ['cn', 'catalog-pod', 'its name']], does: 'Streams the app’s messages live. You will see /health calls every few seconds. Ctrl+C stops it.' },
+  { tk: [K(), ['verb', 'exec', 'run inside'], ['flag', '-it', 'interactive + terminal'], ['cn', 'catalog-pod', 'its name'], ['sep', '--', 'the command starts after this'], ['val', 'sh', 'open a shell']], does: 'Opens a terminal inside the container. Try id and ls. Type exit to leave.' }
+], { p: 'describe reads the Pod’s file card. logs reads its diary. exec walks you inside. The two dashes (--) separate kubectl’s own options from the command you want to run inside.' });
+const SC_PODC3 = CMDX('Commands explained: port-forward and delete', [
+  { tk: [K(), ['verb', 'port-forward', 'open a tunnel'], ['cn', 'pod/catalog-pod', 'kind / name'], ['val', '7080:8080', 'laptop port : Pod port']], does: 'Now http://localhost:7080 on your laptop reaches port 8080 inside the Pod. Leave it running; Ctrl+C closes the tunnel.' },
+  { tk: [K(), ['verb', 'delete', 'remove'], ['thing', 'pod', 'one Pod'], ['cn', 'catalog-pod', 'its name']], does: 'Removes the Pod. A plain Pod is not recreated by Kubernetes. A Deployment will fix that.' }
+], { p: 'The left number of 7080:8080 is on your laptop, the right number is in the Pod. Any free laptop port works.' });
+
+/* ============ Deployments ============ */
+const F_DEP = '01_catalog_deployment.yaml';
+const SC_DEPY = [
+  YML('Deployment file, part 1: the name tag', F_DEP + ' · part 1 of 8', [
+    R('apiVersion: apps/v1', 'type', 'Deployments live in the apps group, so the edition is apps/v1, not plain v1.'),
+    R('kind: Deployment', 'type', 'WHAT we make: a Deployment, the manager that keeps Pods running.'),
+    R('metadata:', 'grp', 'The name tag of the manager itself.'),
+    R('  name: catalog', 'name', 'The Deployment is called catalog. Commands use it: kubectl scale deployment catalog.'),
+    R('  labels:', 'grp', 'Sticky notes on the Deployment.'),
+    R('    app.kubernetes.io/name: catalog', 'label', 'A standard label: “this belongs to the app catalog”. A long key is fine; it is just a name.'),
+    R('spec:', 'grp', 'The wish list for the manager.')
+  ], { p: 'These labels are on the Deployment itself, for people and tools to find it. They are not what connects it to its Pods (that is part 3).' }),
+  YML('Deployment file, part 2: how many, how to update', F_DEP + ' · part 2 of 8', [
+    R('  replicas: 1', 'cfg', 'How many Pods we want running. Change it to 3 and you get 3.'),
+    R('  strategy:', 'grp', 'The plan for updating to a new version.'),
+    R('    rollingUpdate:', 'grp', 'Update gradually, a few Pods at a time.'),
+    R('      maxUnavailable: 1', 'cfg', 'At most 1 Pod may be down during an update, so the app stays up.'),
+    R('    type: RollingUpdate', 'cfg', 'Yes, use the rolling way. (The other way, Recreate, stops all then starts all.)')
+  ], { p: 'Rolling means changing Pods one by one, like repainting a fence one section at a time so it is never fully open.' }),
+  YML('Deployment file, part 3: which Pods are mine?', F_DEP + ' · part 3 of 8', [
+    R('  selector:', 'sel', 'The search: “which Pods belong to me?”'),
+    R('    matchLabels:', 'sel', 'Look for Pods that carry all of these labels.'),
+    R('      app.kubernetes.io/name: catalog', 'sel', 'Search for name=catalog. Any Pod with this note belongs to this Deployment.'),
+    R('  template:', 'tpl', 'The blueprint for Pods. Every new Pod is stamped from this.'),
+    R('    metadata:', 'tpl', 'The name tag each new Pod gets.'),
+    R('      labels:', 'label', 'The sticky notes put on every Pod it creates.'),
+    R('        app.kubernetes.io/name: catalog', 'label', 'The note the selector above searches for. They MUST say the same thing.')
+  ], { p: 'The selector is the search. The template labels are the sticky notes. They must match, or the Deployment would lose track of its own Pods.' }),
+  YML('Deployment file, part 4: the Pod blueprint starts', F_DEP + ' · part 4 of 8', [
+    R('    spec:', 'grp', 'Now the wish list for each Pod (not for the Deployment).'),
+    R('      securityContext:', 'safe', 'Safety rules for the whole Pod.'),
+    R('        fsGroup: 1000', 'safe', 'Files on shared storage belong to group 1000, so the app can read them.'),
+    R('      containers:', 'grp', 'The boxes inside each Pod (a list).'),
+    R('        - name: catalog', 'name', 'Container 1 is called catalog.')
+  ], { p: 'There are two spec lines in this file. The first (part 2) is for the Deployment. This second one, inside template, is for each Pod.' }),
+  YML('Deployment file, part 5: lock the container down', F_DEP + ' · part 5 of 8', [
+    R('          securityContext:', 'safe', 'Safety rules for this one container.'),
+    R('            capabilities:', 'safe', 'Special Linux powers.'),
+    R('              drop:', 'safe', 'Take these powers away…'),
+    R('              - ALL', 'safe', '…all of them. The app keeps only ordinary, harmless powers.'),
+    R('            readOnlyRootFilesystem: true', 'safe', 'The app cannot change its own files, so nobody can plant anything.'),
+    R('            runAsNonRoot: true', 'safe', 'Refuse to start if it would run as the all-powerful root user.'),
+    R('            runAsUser: 1000', 'safe', 'Run as ordinary user number 1000.')
+  ], { p: 'Like a house with locked windows. If someone breaks into the app, these settings limit what they can do.' }),
+  YML('Deployment file, part 6: image and ports', F_DEP + ' · part 6 of 8', [
+    R('          image: "…/catalog:1.0.0"', 'img', 'The app to run. After the colon is the tag, the version: 1.0.0.'),
+    R('          imagePullPolicy: IfNotPresent', 'img', 'Download the image only if this computer does not already have it.'),
+    R('          ports:', 'grp', 'Doors the app listens on.'),
+    R('            - name: http', 'name', 'Door nickname: http.'),
+    R('              containerPort: 8080', 'port', 'Door number 8080.'),
+    R('              protocol: TCP', 'port', 'Normal web traffic (TCP).')
+  ], { p: 'Changing the tag from 1.0.0 to 1.3.0 is how you upgrade the app. That triggers the rolling update.' }),
+  YML('Deployment file, part 7: two health checks', F_DEP + ' · part 7 of 8', [
+    R('          readinessProbe:', 'probe', 'Ready check: “can you take visitors?” If not, no traffic is sent to it.'),
+    R('            httpGet:\n              path: /health\n              port: 8080', 'probe', 'Visit /health on door 8080. An OK answer means ready.'),
+    R('          livenessProbe:', 'probe', 'Alive check: “are you stuck?” If it keeps failing, the container is restarted.'),
+    R('            httpGet:\n              path: /health\n              port: 8080', 'probe', 'The same visit. Different meaning: this one decides a restart.')
+  ], { p: 'Readiness = should I send visitors? Liveness = should I restart you? Same address, two different questions.' }),
+  YML('Deployment file, part 8: CPU and memory', F_DEP + ' · part 8 of 8', [
+    R('          resources:', 'grp', 'How much computer power the container may use.'),
+    R('            limits:', 'lim', 'The ceiling: never more than this.'),
+    R('              cpu: 200m', 'lim', 'At most 0.2 of one CPU core.'),
+    R('              memory: 256Mi', 'lim', 'At most about 256 megabytes.'),
+    R('            requests:', 'lim', 'The minimum reserved for it.'),
+    R('              cpu: 100m', 'lim', 'Reserve 0.1 of a CPU core.'),
+    R('              memory: 256Mi', 'lim', 'Same as the limit, so its memory is fully guaranteed.')
+  ], { p: 'Same idea as the Pod file: requests are the minimum, limits are the maximum.' })
+];
+const SC_DEPC1 = CMDX('Commands explained: apply and get', [
+  { tk: [K(), ['verb', 'apply', 'create or update'], ['flag', '-f', 'from a file'], ['file', '01_catalog_deployment.yaml', 'the file to read']], does: 'Creates the Deployment. It creates a ReplicaSet, which creates the Pod. Edit the file and run it again: only the differences change.' },
+  { tk: [K(), ['verb', 'get', 'show a list'], ['thing', 'deployment', 'of Deployments']], does: 'Shows READY 1/1 (running / wanted), UP-TO-DATE and AVAILABLE.' },
+  { tk: [K(), ['verb', 'get', 'show a list'], ['thing', 'replicaset', 'the middle layer']], does: 'Shows the ReplicaSet the Deployment made. Its name is catalog-plus-random-letters.' }
+], { p: 'apply makes your wish true. get shows each layer: Deployment, ReplicaSet, Pods.' });
+const SC_DEPC2 = CMDX('Commands explained: scale and tunnel', [
+  { tk: [K(), ['verb', 'scale', 'change the count'], ['thing', 'deployment', 'which kind'], ['cn', 'catalog', 'its name'], ['flag', '--replicas=3', 'how many Pods']], does: 'Changes replicas from 1 to 3 without editing the file. Two new Pods appear.' },
+  { tk: [K(), ['verb', 'get', 'show a list'], ['thing', 'pods', 'of Pods'], ['flag', '-o wide', 'more columns']], does: 'Now you see 3 Pods, each with its own IP and the Node it runs on.' },
+  { tk: [K(), ['verb', 'port-forward', 'open a tunnel'], ['cn', 'deploy/catalog', 'deploy = short for deployment'], ['val', '7080:8080', 'laptop : Pod']], does: 'Opens a tunnel to one of the Deployment’s Pods so you can test it at localhost:7080.' }
+], { p: 'Scaling from the command line is quick. If you later run apply with the file again, the file’s number wins.' });
+const SC_DEPC3 = CMDX('Commands explained: update and watch', [
+  { tk: [K(), ['verb', 'set image', 'change the image'], ['cn', 'deployment/catalog', 'which Deployment'], ['val', 'catalog=…/catalog:1.3.0', 'container = new image:tag']], copy: 'kubectl set image deployment/catalog catalog=public.ecr.aws/aws-containers/retail-store-sample-catalog:1.3.0', does: 'Starts a rolling update to version 1.3.0 without editing the YAML.' },
+  { tk: [K(), ['verb', 'rollout status', 'watch the update'], ['cn', 'deployment/catalog', 'which Deployment']], does: 'Waits and prints progress until every Pod is replaced: “successfully rolled out”.' },
+  { tk: [K(), ['verb', 'rollout history', 'list old versions'], ['cn', 'deployment/catalog', 'which Deployment']], does: 'Lists the revisions (1, 2, …). You need these if you want to go back.' }
+], { p: 'set image changes the version. rollout status lets you watch it happen. rollout history is the undo list.' });
+const SC_DEPC4 = CMDX('Commands explained: roll back', [
+  { tk: [K(), ['verb', 'rollout undo', 'go back one version'], ['cn', 'deployment/catalog', 'which Deployment']], does: 'Returns to the previous revision using the same no-downtime steps.' },
+  { tk: [K(), ['verb', 'rollout undo', 'go back'], ['cn', 'deployment/catalog', 'which Deployment'], ['flag', '--to-revision=1', 'pick an exact version']], does: 'Goes back to exactly revision 1 from the history list.' },
+  { tk: [K(), ['verb', 'describe', 'full details'], ['thing', 'deployment', 'the manager'], ['cn', 'catalog', 'its name'], ['sep', '|', 'pipe: pass output on'], ['val', 'grep Image', 'keep lines with “Image”']], does: 'Shows the details but filters them down to the image line, so you can see which version is running.' }
+], { p: 'The pipe symbol | hands one command’s output to the next. grep keeps only the lines you care about.' });
+const SC_DEPC5 = CMDX('Commands explained: clean up', [
+  { tk: [K(), ['verb', 'describe', 'full details'], ['thing', 'pod', 'one Pod'], ['cn', '<pod-name>', 'replace with a real name']], does: 'Look at one Pod to see the securityContext and probes we just read in the file.' },
+  { tk: [K(), ['verb', 'delete', 'remove'], ['thing', 'deployment', 'the manager'], ['cn', 'catalog', 'its name']], does: 'Removes the Deployment. Its ReplicaSet and all its Pods are removed too.' }
+]);
+
+/* ============ Services ============ */
+const F_SVC = '02_catalog_clusterip_service.yaml';
+const SC_SVCY = [
+  YML('Service file, part 1: the name tag', F_SVC + ' · part 1 of 3', [
+    R('apiVersion: v1', 'type', 'Services use plain v1.'),
+    R('kind: Service', 'type', 'WHAT we make: a Service, one steady address for a group of Pods.'),
+    R('metadata:', 'grp', 'The name tag of the Service.'),
+    R('  name: catalog-service', 'name', 'Its name is also its address: other Pods call http://catalog-service.'),
+    R('  labels:', 'grp', 'Sticky notes on the Service.'),
+    R('    app.kubernetes.io/name: catalog', 'label', 'A note on the Service itself. It is not how the Service finds Pods.')
+  ], { p: 'The Service’s name matters a lot: that is the name other apps type to reach it.' }),
+  YML('Service file, part 2: type and selector', F_SVC + ' · part 2 of 3', [
+    R('spec:', 'grp', 'The wish list for the Service.'),
+    R('  type: ClusterIP', 'cfg', 'Reachable only inside the cluster (the default). Like an office extension.'),
+    R('  selector:', 'sel', 'The search: which Pods should receive the traffic?'),
+    R('    app.kubernetes.io/name: catalog', 'sel', 'Any Pod with label name=catalog, matching the Deployment’s template.')
+  ], { p: 'This is the connection: the Service’s selector searches for the same sticky note that the Deployment’s Pods carry.' }),
+  YML('Service file, part 3: the doors', F_SVC + ' · part 3 of 3', [
+    R('  ports:', 'grp', 'The doors of this Service (a list).'),
+    R('    - name: http', 'name', 'Door nickname: http.'),
+    R('      port: 8080', 'port', 'The door number callers knock on (on the Service).'),
+    R('      targetPort: 8080', 'port', 'The door number on the Pod where the app really listens.'),
+    R('      protocol: TCP', 'port', 'Normal web traffic.')
+  ], { p: 'Next scene shows the difference between port and targetPort with different numbers.' })
+];
+const SC_PORT = {
+  t: 'port vs targetPort', dur: 22,
+  p: 'port is the door number on the Service that callers use. targetPort is the door number on the Pod where the app really listens. In this course both are 8080, so they look the same. Here we use 80 and 8080 to show the difference.',
+  cmds: [],
+  draw() {
+    let h = POD(8, 40, 150, 'caller', { sub: 'another Pod', h: 64, d: .2 });
+    h += SVC(236, 30, 170, 'catalog-service', 'port: 80', { h: 84, d: 1.2 });
+    h += POD(480, 40, 150, 'catalog pod', { sub: 'app on 8080', h: 64, d: 2.4 });
+    h += SVG(AR(158, 72, 236, 72, 3.4, 'ch', .6) + AR(406, 72, 480, 72, 5.6, 'ch', .6));
+    h += T(148, 8, 100, 'knocks on 80', { c: 'ctr sm acc b', d: 4 }) + T(390, 8, 110, 'forwards to 8080', { c: 'ctr sm acc b', d: 6.2 });
+    h += E(8, 150, 290, 110, 'term', PRE(['ports:', '  - port: 80', '    targetPort: 8080'].map(colorize).join('\n'), 12), { d: 8, fx: 'up' });
+    h += E(314, 150, 316, 52, 'card an r-port', `<span class="rt">PORT</span><span>The Service’s door. Callers use http://catalog-service:80</span>`, { d: 9.6, fx: 'left' });
+    h += E(314, 208, 316, 52, 'card an r-port', `<span class="rt">TARGET</span><span>The Pod’s door. The app really listens on 8080.</span>`, { d: 11.4, fx: 'left' });
+    h += C(8, 284, 620, 100, `<span class="ico">${IC.net}</span><span><b>targetPort can also be a name</b><small style="font-size:12.5px">In the MySQL Service later we write targetPort: mysql. It means “the door the Pod named mysql”, which the StatefulSet defines as 3306.</small></span>`, { c: 'acc', d: 14, fx: 'up' });
+    return h;
+  }
+};
+const SC_SVCC1 = CMDX('Commands explained: apply, get, describe', [
+  { tk: [K(), ['verb', 'apply', 'create or update'], ['flag', '-f', 'from a file'], ['file', '02_catalog_clusterip_service.yaml', 'the Service file']], does: 'Creates the Service. It gets a ClusterIP address that never changes.' },
+  { tk: [K(), ['verb', 'get', 'show a list'], ['thing', 'svc', 'svc = short for service']], does: 'Lists Services with their type, ClusterIP and ports (8080/TCP).' },
+  { tk: [K(), ['verb', 'describe', 'full details'], ['thing', 'svc', 'svc = service'], ['cn', 'catalog-service', 'its name']], does: 'Shows the selector, the ClusterIP and the Endpoints: the Pod IPs it sends traffic to.' }
+], { p: 'Kubernetes has short names: svc for service, deploy for deployment, and po for pod.' });
+const SC_SVCCE = CMDX('Commands explained: see the Pod IPs', [
+  { tk: [K(), ['verb', 'get', 'show a list'], ['thing', 'pods', 'of Pods'], ['flag', '-o wide', 'more columns']], does: 'Lists Pods with their IP addresses. Compare them with the next command.' },
+  { tk: [K(), ['verb', 'get', 'show a list'], ['thing', 'endpointslices', 'the live IP lists'], ['flag', '-l', 'filter by label'], ['val', 'kubernetes.io/service-name=catalog-service', 'only this Service’s list']], does: 'Shows the EndpointSlice: the same Pod IPs, kept up to date for the Service. -l means “only things with this label”.' }
+], { p: 'Labels again: -l lets you filter any list by a sticky note.' });
+const SC_SVCC2 = CMDX('Commands explained: call the Service', [
+  { tk: [K(), ['verb', 'run', 'start a one-off Pod'], ['cn', 'test', 'call it test'], ['flag', '--image=curlimages/curl', 'this image has curl'], ['flag', '-it', 'interactive terminal'], ['flag', '--rm', 'delete it when I leave'], ['sep', '--', 'command starts'], ['val', 'sh', 'open a shell']], does: 'Starts a throw-away Pod inside the cluster and gives you a shell in it. Nothing is left behind.' },
+  { tk: [['tool', 'curl', 'download a web page'], ['val', 'http://catalog-service:8080/topology', 'Service name : port / path']], does: 'Typed inside that shell. It calls the catalog by the Service NAME and prints its answer.' }
+], { p: 'The test Pod is not your laptop, it is inside the cluster. That is why the short name catalog-service works.' });
+const SC_SVCC3 = CMDX('Commands explained: DNS and clean up', [
+  { tk: [K(), ['verb', 'run', 'one-off Pod'], ['cn', 'dns-test', 'its name'], ['flag', '--image=busybox:1.28', 'small tool image'], ['flag', '-it', 'terminal'], ['flag', '--rm', 'delete after']], does: 'A throw-away Pod that has the nslookup tool.' },
+  { tk: [['tool', 'nslookup', 'ask DNS'], ['cn', 'catalog-service', 'the name to look up']], does: 'Typed inside that shell. It prints the full name catalog-service.default.svc.cluster.local and its ClusterIP.' },
+  { tk: [K(), ['verb', 'delete', 'remove'], ['flag', '-f', 'from a file/folder'], ['file', 'catalog_k8s_manifests', 'the folder of files']], does: 'Removes everything created from those files: the Deployment and the Service.' }
+]);
+
+/* ============ ConfigMap ============ */
+const F_CM = '03_catalog_configmap.yaml';
+const SC_CMY = [
+  YML('ConfigMap file, part 1: the name tag', F_CM + ' · part 1 of 2', [
+    R('apiVersion: v1', 'type', 'ConfigMaps use plain v1.'),
+    R('kind: ConfigMap', 'type', 'WHAT we make: a settings sheet.'),
+    R('metadata:', 'grp', 'The name tag of the sheet.'),
+    R('  name: catalog', 'name', 'The sheet’s name. The Deployment asks for it by this name.'),
+    R('data:', 'cfg', 'The settings themselves: a list of key: value pairs. There is no spec; a ConfigMap just holds data.')
+  ], { p: 'A ConfigMap has no wish list. It is only a labelled bag of settings.' }),
+  YML('ConfigMap file, part 2: the six settings', F_CM + ' · part 2 of 2', [
+    R('  …PERSISTENCE_PROVIDER: "in-memory"', 'cfg', 'Where to store data: in-memory means inside the app, nothing saved.'),
+    R('  …PERSISTENCE_ENDPOINT: ""', 'cfg', 'Address of the database. Empty because in-memory needs none.'),
+    R('  …PERSISTENCE_DB_NAME: "catalogdb"', 'cfg', 'The name of the database.'),
+    R('  …PERSISTENCE_USER: "catalog_user"', 'cfg', 'The database user name.'),
+    R('  …PERSISTENCE_PASSWORD: ""', 'cfg', 'The database password. Empty for now.'),
+    R('  …PERSISTENCE_CONNECT_TIMEOUT: "5"', 'cfg', 'Give up after 5 seconds. Numbers are in quotes too: values are always text.')
+  ], { p: 'Every real key starts with RETAIL_CATALOG_ (shortened here as …). The app reads these as environment variables.' }),
+  YML('Deployment file: how it reads the sheet', '01_catalog_deployment.yaml · the new 3 lines', [
+    R('      containers:', 'grp', 'Inside the Pod blueprint…'),
+    R('        - name: catalog', 'name', '…the catalog container…'),
+    R('          envFrom:', 'cfg', '…fills its environment variables from somewhere else.'),
+    R('            - configMapRef:', 'cfg', 'From a ConfigMap…'),
+    R('                name: catalog', 'name', '…called catalog, our settings sheet. Every key becomes a variable.')
+  ], { p: 'Three small lines connect the sheet to the app. The ConfigMap’s name must be exactly the same in both files.' })
+];
+const SC_CMC = CMDX('Commands explained: apply a folder, check, delete', [
+  { tk: [K(), ['verb', 'apply', 'create or update'], ['flag', '-f', 'from a file or folder'], ['file', 'catalog_k8s_manifests/', 'the whole folder']], does: 'Applies every YAML file in the folder: ConfigMap, Service and Deployment, in one go.' },
+  { tk: [K(), ['verb', 'exec', 'run inside'], ['flag', '-it', 'terminal'], ['cn', '<catalog-pod-name>', 'copy it from get pods'], ['sep', '--', 'command starts'], ['val', 'env', 'print variables']], does: 'Lists the environment variables inside the Pod. You will find the six settings from the ConfigMap.' },
+  { tk: [K(), ['verb', 'delete', 'remove'], ['flag', '-f', 'from a folder'], ['file', 'catalog_k8s_manifests/', 'the whole folder']], does: 'Removes everything that folder created.' }
+], { p: 'Pointing -f at a folder saves typing: one command for all files.' });
+
+/* ============ StatefulSet ============ */
+const SC_LABELS4 = {
+  t: 'Why four labels?', dur: 30,
+  p: 'In this folder every object gets four labels. Three say “part of the catalog app”. The fourth, component, says which part: service or mysql. A selector must match all its labels, so the app Service never picks up MySQL Pods.',
+  cmds: [],
+  draw() {
+    let h = SVC(8, 8, 300, 'catalog-service', 'selector includes component: service', { h: 64, d: .3 }) + SVC(332, 8, 300, 'catalog-mysql', 'selector includes component: mysql', { h: 64, d: 1 });
+    h += POD(8, 150, 140, 'catalog app', { sub: 'component: service', h: 62, d: 2, c: 'tiny' }) + POD(162, 150, 140, 'catalog app', { sub: 'component: service', h: 62, d: 2.4, c: 'tiny' }) + POD(332, 150, 190, 'catalog-mysql-0', { sub: 'component: mysql', h: 62, d: 2.8, c: 'tiny' });
+    h += SVG(AR(158, 72, 78, 150, 4.6, 'ch', .5) + AR(158, 72, 232, 150, 5, 'ch', .5) + AR(482, 72, 427, 150, 6, 'ch', .5) + AR(158, 72, 400, 150, 7.4, 'mu', .5));
+    h += E(530, 160, 100, 44, 'pill r a fx-pop', `${IC.x} ignored`, { d: 8.4, s: 'font-size:11px' });
+    const Ch = [['name', 'catalog', 0], ['instance', 'catalog', 0], ['component', 'service | mysql', 1], ['owner', 'retail-store-sample', 0]];
+    Ch.forEach((c, i) => h += E(8 + i * 158, 244, 148, 62, 'card col' + (c[2] ? ' warnc' : ' acc'), `<small style="font-size:11px">app.kubernetes.io/</small><b class="mono" style="font-size:12.5px">${c[0]}</b><small style="font-size:11.5px">${c[1]}</small>`, { d: 10 + i * 1.6, fx: 'up' }));
+    h += T(8, 322, 624, 'Same three notes on everything: “this is the catalog app”.', { c: 'ctr b', d: 17 });
+    h += T(8, 348, 624, 'Only component differs. It keeps the app Pods and the MySQL Pod apart.', { c: 'ctr b acc', d: 19 });
+    return h;
+  }
+};
+const F_SS = '04_catalog_statefulset.yaml';
+const SC_CFGDIFF = YML('ConfigMap: what changes for MySQL', F_CM + ' · StatefulSet folder', [
+  R('  …PERSISTENCE_PROVIDER: "mysql"', 'cfg', 'Was in-memory. Now the app stores its data in a MySQL database.'),
+  R('  #…ENDPOINT: "catalog-mysql:3306"', 'grp', 'A # line is a comment. Kubernetes ignores it. It is a note for humans.'),
+  R('  …PERSISTENCE_ENDPOINT:\n    "catalog-mysql-0.catalog-mysql\n    .default.svc.cluster.local:3306"', 'name', 'Where MySQL lives: Pod name, Service, namespace, cluster domain, port 3306.'),
+  R('  …PERSISTENCE_PASSWORD: "(hidden)"', 'safe', 'The database password, stored as plain text. Secrets (a later folder) fix this.'),
+  R('  # DB_NAME, USER, TIMEOUT: unchanged', 'grp', 'The other three settings stay the same as before.')
+], { p: 'Only a few lines change. The app now knows it must talk to MySQL, and where to find it. The real password is not shown in this course.' });
+const SC_SSY = [
+  YML('StatefulSet file, part 1: the name tag', F_SS + ' · part 1 of 5', [
+    R('apiVersion: apps/v1', 'type', 'StatefulSet is also in the apps group.'),
+    R('kind: StatefulSet', 'type', 'Like a Deployment, but each Pod keeps its own name and its own place.'),
+    R('metadata:', 'grp', 'The name tag.'),
+    R('  name: catalog-mysql', 'name', 'Its Pods will be named catalog-mysql-0, -1, -2…'),
+    R('  labels:', 'grp', 'Four sticky notes this time: more exact than one.'),
+    R('    app.kubernetes.io/name: catalog', 'label', 'name: which app this belongs to.'),
+    R('    …/instance: catalog\n    …/component: mysql\n    …/owner: retail-store-sample', 'label', 'instance: which install. component: which part. owner: which project.')
+  ], { p: 'Four labels make the search more exact. The last scene explained why.' }),
+  YML('StatefulSet file, part 2: how many, which Pods', F_SS + ' · part 2 of 5', [
+    R('spec:', 'grp', 'The wish list for the StatefulSet.'),
+    R('  replicas: 1', 'cfg', 'How many MySQL Pods. One for now.'),
+    R('  serviceName: catalog-mysql', 'name', 'The headless Service that gives each Pod its own DNS name. It must exist.'),
+    R('  selector:', 'sel', 'The search: which Pods are mine?'),
+    R('    matchLabels:', 'sel', 'Pods with all of these labels…'),
+    R('      …/name: catalog\n      …(3 more, same 4 labels)', 'sel', '…the same four labels as above, including component: mysql.'),
+    R('  template:', 'tpl', 'The blueprint for each MySQL Pod.')
+  ], { p: 'Same recipe as the Deployment: a selector (the search) and a template (the Pods with matching labels).' }),
+  YML('StatefulSet file, part 3: the Pod blueprint', F_SS + ' · part 3 of 5', [
+    R('    metadata:', 'tpl', 'The name tag for each Pod made from this blueprint.'),
+    R('      labels:\n        (the same 4 labels)', 'label', 'Sticky notes on each Pod. They must match the selector above.'),
+    R('    spec:', 'grp', 'The wish list for each Pod.'),
+    R('      containers:', 'grp', 'Boxes inside the Pod.'),
+    R('        - name: mysql', 'name', 'Container 1 is called mysql.'),
+    R('          image: "…/mysql:8.0"', 'img', 'Run the MySQL database. The tag says version 8.0.'),
+    R('          imagePullPolicy: IfNotPresent', 'img', 'Download only if this computer does not have it.')
+  ], { p: 'Just like the Deployment blueprint, but the container is a database instead of our catalog app.' }),
+  YML('StatefulSet file, part 4: database settings', F_SS + ' · part 4 of 5', [
+    R('          env:', 'cfg', 'env = environment variables: settings handed to the program when it starts.'),
+    R('            - name: MYSQL_ROOT_PASSWORD\n              value: (hidden)', 'safe', 'The admin password. Hidden here. It will move to a Secret later.'),
+    R('            - name: MYSQL_DATABASE\n              value: catalogdb', 'cfg', 'On first start MySQL creates an empty database with this name…'),
+    R('            - name: MYSQL_USER\n              value: catalog_user', 'cfg', '…and this user…'),
+    R('            - name: MYSQL_PASSWORD\n              value: (hidden)', 'safe', '…with this password. It matches what the app reads from the ConfigMap.')
+  ], { p: 'The database name and user here must equal the ones in the app’s ConfigMap, or the app cannot log in.' }),
+  YML('StatefulSet file, part 5: door and storage', F_SS + ' · part 5 of 5', [
+    R('          ports:', 'grp', 'Doors the container listens on.'),
+    R('            - name: mysql\n              containerPort: 3306', 'port', 'The door nicknamed mysql is number 3306, the normal MySQL door.'),
+    R('              protocol: TCP', 'port', 'TCP traffic.'),
+    R('          volumeMounts:', 'vol', 'Plug a storage disk into the container…'),
+    R('            - name: data\n              mountPath: /var/lib/mysql', 'vol', '…it shows up at /var/lib/mysql, where MySQL keeps its files.'),
+    R('      volumes:', 'vol', 'Where the disks are defined (at Pod level).'),
+    R('        - name: data\n          emptyDir: {}', 'vol', 'A temporary folder. It disappears when the Pod is deleted.')
+  ], { p: 'volumes defines the disk. volumeMounts plugs it in. Later folders replace emptyDir with real storage that survives.' })
+];
+const F_HL = '05_catalog_mysql_headless_service.yaml';
+const SC_HLY = [
+  YML('Headless Service file, part 1', F_HL + ' · part 1 of 2', [
+    R('apiVersion: v1\nkind: Service', 'type', 'A Service, the same kind as before.'),
+    R('metadata:\n  name: catalog-mysql', 'name', 'The name. The StatefulSet’s serviceName points here.'),
+    R('  labels:\n    (the same 4 labels)', 'label', 'The same four sticky notes on the Service itself.'),
+    R('spec:', 'grp', 'The wish list for the Service.'),
+    R('  clusterIP: None   # Headless', 'cfg', 'None = no shared address. DNS gives each Pod’s own IP (headless).')
+  ], { p: 'Headless means no front door. You talk to a specific Pod directly, by its own name.' }),
+  YML('Headless Service file, part 2', F_HL + ' · part 2 of 2', [
+    R('  ports:', 'grp', 'The doors of this Service.'),
+    R('    - port: 3306', 'port', 'The door number callers use: 3306.'),
+    R('      targetPort: mysql', 'port', 'Send it to the Pod’s door NAMED mysql (the StatefulSet says that is 3306).'),
+    R('      name: mysql', 'name', 'This Service door’s nickname.'),
+    R('  selector:\n    (the same 4 labels)', 'sel', 'All 4 labels, incl. component: mysql, so only MySQL Pods match.')
+  ], { p: 'The selector here ends with component: mysql, so this Service finds the MySQL Pod and nothing else.' })
+];
+const SC_SSC1 = CMDX('Commands explained: apply and check', [
+  { tk: [K(), ['verb', 'apply', 'create or update'], ['flag', '-f', 'from a folder'], ['file', 'catalog_k8s_manifests', 'all the files']], does: 'Creates or updates the ConfigMap, Services, Deployment and StatefulSet together.' },
+  { tk: [K(), ['verb', 'get', 'show a list'], ['thing', 'statefulsets', 'of StatefulSets']], does: 'Shows READY 1/1 for catalog-mysql.' },
+  { tk: [K(), ['verb', 'get', 'show a list'], ['thing', 'svc', 'svc = services']], does: 'Lists the Services. The headless one shows CLUSTER-IP None.' }
+]);
+const SC_SSC2 = CMDX('Commands explained: logs, scale, watch', [
+  { tk: [K(), ['verb', 'logs', 'what it printed'], ['flag', '-f', 'keep watching'], ['cn', 'deploy/catalog', 'the catalog Deployment']], does: 'Shows the app log. It picks one Pod of the Deployment and prints its messages live.' },
+  { tk: [K(), ['verb', 'scale', 'change the count'], ['thing', 'statefulset', 'which kind'], ['cn', 'catalog-mysql', 'its name'], ['flag', '--replicas=3', 'how many']], does: 'Asks for 3 MySQL Pods. They start in order: 0, then 1, then 2.' },
+  { tk: [K(), ['verb', 'get', 'show a list'], ['thing', 'pods', 'of Pods'], ['flag', '-w', 'watch for changes']], does: 'Shows the list, then keeps printing changes live. Ctrl+C stops it.' }
+]);
+const SC_SSC3 = CMDX('Commands explained: delete and restart', [
+  { tk: [K(), ['verb', 'delete', 'remove'], ['thing', 'pod', 'one Pod'], ['cn', 'catalog-mysql-0', 'its exact name']], does: 'Removes that Pod. The StatefulSet immediately makes a new one with the same name.' },
+  { tk: [K(), ['verb', 'rollout restart', 'replace the Pods'], ['cn', 'deploy/catalog', 'the catalog Deployment']], does: 'Restarts the app Pods one by one so they reconnect to the fresh database.' }
+]);
+const SC_SSC4 = CMDX('Commands explained: MySQL client and tunnel', [
+  { tk: [K(), ['verb', 'run', 'one-off Pod'], ['cn', 'mysql-client', 'its name'], ['flag', '--rm', 'delete after'], ['flag', '-it', 'terminal'], ['flag', '--image=mysql:8.0', 'has the mysql tool'], ['flag', '--restart=Never', 'run once'], ['sep', '--', 'command starts'], ['val', 'mysql', 'the MySQL client'], ['flag', '-h catalog-mysql', 'host = the Service'], ['flag', '-u catalog_user', 'user name'], ['flag', '-p', 'ask for password']], does: 'Starts a temporary Pod that runs the mysql program and connects to catalog-mysql. Type the password when asked.' },
+  { tk: [K(), ['verb', 'port-forward', 'open a tunnel'], ['cn', 'svc/catalog-service', 'the Service'], ['val', '7080:8080', 'laptop : Service']], does: 'Tunnel from your laptop to the catalog Service, so /topology can show which database the app uses.' }
+]);
+
+/* ============ wire everything in ============ */
+(function wire() {
+  const ch = n => CH.find(c => c.name === n);
+  const after = (c, title, list) => { const i = c.scenes.findIndex(s => s.t === title); if (i < 0) throw new Error('anchor ' + title); c.scenes.splice(i + 1, 0, ...list); };
+  const ren = (c, a, b) => { const s = c.scenes.find(x => x.t === a); if (!s) throw new Error('ren ' + a); s.t = b; };
+  let c = ch('Pods');
+  ren(c, 'Write the Pod manifest', 'The Pod file at a glance');
+  after(c, 'The Pod file at a glance', SC_PODY);
+  after(c, 'Deploy it and check status', SC_PODC);
+  after(c, 'Look inside the Pod', [SC_PODC2]);
+  after(c, 'Open it from your laptop', [SC_PODC3]);
+  c = ch('Deployments');
+  ren(c, 'The Deployment manifest', 'The Deployment file at a glance');
+  after(c, 'The Deployment file at a glance', [...SC_DEPY, SC_DEPC1]);
+  after(c, 'Scale up and down', [SC_DEPC2]);
+  after(c, 'Rolling update: no downtime', [SC_DEPC3]);
+  after(c, 'Roll back', [SC_DEPC4]);
+  after(c, 'Run it safely, then clean up', [SC_DEPC5]);
+  c = ch('Services');
+  after(c, 'A Service gives one stable address', [...SC_SVCY, SC_PORT, SC_SVCC1]);
+  after(c, 'EndpointSlices track the Pods', [SC_SVCCE]);
+  after(c, 'Call it by name', [SC_SVCC2]);
+  after(c, 'DNS names and clean up', [SC_SVCC3]);
+  c = ch('ConfigMap');
+  ren(c, 'Write the ConfigMap', 'The ConfigMap file at a glance');
+  after(c, 'The ConfigMap file at a glance', SC_CMY);
+  after(c, 'Hand it to the Deployment', [SC_CMC]);
+  c = ch('StatefulSet');
+  after(c, 'Deployment Pods vs StatefulSet Pods', [SC_LABELS4]);
+  after(c, 'Point the app at MySQL', [SC_CFGDIFF, ...SC_SSY, ...SC_HLY, SC_SSC1]);
+  after(c, 'Scale up and down in order', [SC_SSC2]);
+  after(c, 'Delete a Pod: same name, data lost', [SC_SSC3]);
+  after(c, 'Look inside the database', [SC_SSC4]);
+  CH.splice(CH.findIndex(x => x.name === 'Pods'), 0, START);
+})();
 
 CH.forEach((c, i) => c.grp = i < 4 ? 'Part 1 · Docker' : 'Part 2 · Kubernetes');
 
