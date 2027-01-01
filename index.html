@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Docker Made Simple</title>
+<title>Docker and Kubernetes Made Simple</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -35,6 +35,11 @@ body[data-ch="1"]{--ch-l:#1D63ED;--ch-d:#6BA3FF}
 body[data-ch="2"]{--ch-l:#D4470C;--ch-d:#FF9A62}
 body[data-ch="3"]{--ch-l:#0B8474;--ch-d:#3DD6C3}
 body[data-ch="4"]{--ch-l:#C2255C;--ch-d:#FF86B0}
+body[data-ch="5"]{--ch-l:#6D4AD8;--ch-d:#B7A0FF}
+body[data-ch="6"]{--ch-l:#0E7C9B;--ch-d:#5CCBE8}
+body[data-ch="7"]{--ch-l:#8A6A00;--ch-d:#E3B93C}
+body[data-ch="8"]{--ch-l:#4F8A10;--ch-d:#A9DC4B}
+body[data-ch="9"]{--ch-l:#B5179E;--ch-d:#F08AE0}
 body{--ch-soft:color-mix(in srgb,var(--ch) 13%,var(--surface))}
 
 *{box-sizing:border-box;margin:0}
@@ -49,13 +54,14 @@ h1{font:800 clamp(32px,5.6vw,56px)/1 var(--display);letter-spacing:-.02em;text-w
 h1 span{color:var(--ch);transition:color .3s}
 .lede{color:var(--muted);max-width:56ch;margin-top:10px;text-wrap:pretty}
 
-.chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
-@media (max-width:820px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chapters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:6px}
+@media (max-width:980px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .chap{--c:var(--ch-l);text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;transition:border-color .2s,background .2s}
 :root[data-theme="dark"] .chap,.chap{--c:var(--ch-l)}
-.chap[data-n="1"]{--c:#1D63ED}.chap[data-n="2"]{--c:#D4470C}.chap[data-n="3"]{--c:#0B8474}.chap[data-n="4"]{--c:#C2255C}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chap[data-n="1"]{--c:#6BA3FF}:root:not([data-theme="light"]) .chap[data-n="2"]{--c:#FF9A62}:root:not([data-theme="light"]) .chap[data-n="3"]{--c:#3DD6C3}:root:not([data-theme="light"]) .chap[data-n="4"]{--c:#FF86B0}}
-:root[data-theme="dark"] .chap[data-n="1"]{--c:#6BA3FF}:root[data-theme="dark"] .chap[data-n="2"]{--c:#FF9A62}:root[data-theme="dark"] .chap[data-n="3"]{--c:#3DD6C3}:root[data-theme="dark"] .chap[data-n="4"]{--c:#FF86B0}
+.chap[data-n="1"]{--c:#1D63ED}.chap[data-n="2"]{--c:#D4470C}.chap[data-n="3"]{--c:#0B8474}.chap[data-n="4"]{--c:#C2255C}.chap[data-n="5"]{--c:#6D4AD8}.chap[data-n="6"]{--c:#0E7C9B}.chap[data-n="7"]{--c:#8A6A00}.chap[data-n="8"]{--c:#4F8A10}.chap[data-n="9"]{--c:#B5179E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chap[data-n="1"]{--c:#6BA3FF}:root:not([data-theme="light"]) .chap[data-n="2"]{--c:#FF9A62}:root:not([data-theme="light"]) .chap[data-n="3"]{--c:#3DD6C3}:root:not([data-theme="light"]) .chap[data-n="4"]{--c:#FF86B0}:root:not([data-theme="light"]) .chap[data-n="5"]{--c:#B7A0FF}:root:not([data-theme="light"]) .chap[data-n="6"]{--c:#5CCBE8}:root:not([data-theme="light"]) .chap[data-n="7"]{--c:#E3B93C}:root:not([data-theme="light"]) .chap[data-n="8"]{--c:#A9DC4B}:root:not([data-theme="light"]) .chap[data-n="9"]{--c:#F08AE0}}
+:root[data-theme="dark"] .chap[data-n="1"]{--c:#6BA3FF}:root[data-theme="dark"] .chap[data-n="2"]{--c:#FF9A62}:root[data-theme="dark"] .chap[data-n="3"]{--c:#3DD6C3}:root[data-theme="dark"] .chap[data-n="4"]{--c:#FF86B0}:root[data-theme="dark"] .chap[data-n="5"]{--c:#B7A0FF}:root[data-theme="dark"] .chap[data-n="6"]{--c:#5CCBE8}:root[data-theme="dark"] .chap[data-n="7"]{--c:#E3B93C}:root[data-theme="dark"] .chap[data-n="8"]{--c:#A9DC4B}:root[data-theme="dark"] .chap[data-n="9"]{--c:#F08AE0}
+.grp{grid-column:1/-1;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:8px 2px 0}.grp:first-child{margin-top:0}
 .chap small{font:600 12px var(--mono);color:var(--c)}
 .chap b{font:600 18px/1.15 var(--display)}
 .chap span{font-size:13px;color:var(--muted);line-height:1.35}
@@ -201,13 +207,28 @@ footer{margin-top:24px;color:var(--muted);font-size:13px}
 .node .ly.k{border-style:dashed;background:var(--stage);color:var(--muted)}
 .ln{pointer-events:none;overflow:visible}
 .ln path{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.ln .ch{stroke:var(--ch)}.ln .mu{stroke:var(--line2)}.ln .gd{stroke:var(--good)}.ln .bd{stroke:var(--bad)}
+.ln .ch{stroke:var(--ch)}.ln .mu{stroke:var(--line2)}
+.pod.tiny b{font-size:10px}.pod.tiny small{font-size:9.5px}.pod.tiny .ico{width:16px;height:16px}.svc.tiny b{font-size:10.5px}.svc.tiny small{font-size:10px}.svc.tiny .ico{width:18px;height:18px}.ln .gd{stroke:var(--good)}.ln .bd{stroke:var(--bad)}
 .ln .chf{fill:var(--ch)}.ln .muf{fill:var(--line2)}.ln .gdf{fill:var(--good)}.ln .bdf{fill:var(--bad)}
 .dotp{width:16px;height:16px;border-radius:50%;background:var(--ch);box-shadow:0 0 0 5px color-mix(in srgb,var(--ch) 25%,transparent)}
 .stamp{font:700 11px var(--mono);color:var(--good);border:2px solid var(--good);border-radius:6px;padding:1px 6px;background:var(--surface);transform:rotate(-6deg)}
 .hlbar{background:color-mix(in srgb,var(--warn) 30%,transparent);border-radius:6px}
 .strike{text-decoration:line-through;color:var(--muted)}
 
+
+.pod{border-color:var(--good)}
+.pod .ico{width:22px;height:22px;color:var(--good)}
+.pod b{display:block;font:600 11.5px/1.25 var(--mono);overflow-wrap:anywhere}
+.pod small{font:10.5px var(--mono)}
+.pod .st{font:600 10px var(--mono);font-style:normal;padding:1px 7px;border-radius:99px;color:var(--good);background:color-mix(in srgb,var(--good) 15%,transparent);white-space:nowrap;margin-left:auto}
+.pod.wait{border-color:var(--warn);background:var(--warn-soft)}.pod.wait .ico,.pod.wait .st{color:var(--warn)}.pod.wait .st{background:transparent}
+.pod.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}.pod.bad .ico,.pod.bad .st{color:var(--bad)}
+.pod.v1{border-color:var(--ch)}.pod.v1 .ico{color:var(--ch)}.pod.v1 .st{color:var(--ch);background:var(--ch-soft)}
+.pod.dim{border-color:var(--line2);background:color-mix(in srgb,var(--muted) 8%,var(--surface))}.pod.dim .ico{color:var(--muted)}
+.svc{border-color:var(--ch);background:var(--ch-soft)}.svc b{font:600 12.5px var(--mono)}
+.zone.node2{border:1.6px dashed var(--line2);background:color-mix(in srgb,var(--muted) 4%,var(--surface))}
+.ln .mu{stroke:var(--line2)}
+.pod.tiny b{font-size:10px}.pod.tiny small{font-size:9.5px}.pod.tiny .ico{width:16px;height:16px}.svc.tiny b{font-size:10.5px}.svc.tiny small{font-size:10px}.svc.tiny .ico{width:18px;height:18px}
 /* animations */
 .a{animation:var(--fx) var(--t,.6s) cubic-bezier(.2,.9,.3,1.15) var(--d,0s) backwards}
 .fx-pop{--fx:fxpop}.fx-fade{--fx:fxfade}.fx-up{--fx:fxup}.fx-down{--fx:fxdown}.fx-left{--fx:fxleft}.fx-right{--fx:fxright}
@@ -247,8 +268,8 @@ footer{margin-top:24px;color:var(--muted);font-size:13px}
 <div class="wrap">
   <header>
     <div>
-      <h1>Docker, <span>made simple</span></h1>
-      <p class="lede">Four short animated chapters taken from the course folders: Commands, Dockerfiles, Compose and Buildx. Watch each scene, read one plain sentence, copy the commands.</p>
+      <h1>Docker &amp; Kubernetes, <span>made simple</span></h1>
+      <p class="lede">Nine short animated chapters. Start with Docker (commands, Dockerfiles, Compose, Buildx), then move on to Kubernetes (Pods, Deployments, Services, ConfigMap, StatefulSet). Watch each scene, read one plain sentence, copy the commands.</p>
     </div>
   </header>
 
@@ -278,7 +299,7 @@ footer{margin-top:24px;color:var(--muted);font-size:13px}
 
     <aside class="side" id="side" aria-label="Chapter outline"></aside>
   </div>
-  <footer>Based on the 02_Docker_Commands, 03_Docker_Files, 04_Docker_Compose and 05_Docker_Buildx folders of the stacksimplify course repo. Times shown come from the sample outputs in those files.</footer>
+  <footer>Docker part: folders 02_Docker_Commands to 05_Docker_Buildx. Kubernetes part: folder 08_Kubernetes_Foundation (08_01 to 08_05). Commands and sample output come from those folders. IDs, IPs and times are examples.</footer>
 </div>
 
 <script>
@@ -372,6 +393,39 @@ function node(name, o = {}) {
 }
 
 /* ================= scenes ================= */
+/* ---- Kubernetes drawing additions ---- */
+IC.hex = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.6 20 7.3v9.4L12 21.4 4 16.7V7.3z"/></svg>';
+IC.net = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="5" r="2.3"/><circle cx="5" cy="19" r="2.3"/><circle cx="19" cy="19" r="2.3"/><path d="M12 7.3v4.4M10.6 12.6 6.3 17M13.4 12.6l4.3 4.4"/></svg>';
+IC.db = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>';
+IC.shield = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.3 2.8 8 7 9.5 4.2-1.5 7-5.2 7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10" stroke-linecap="round"/></svg>';
+const POD = (x, y, w, name, o = {}) => C(x, y, w, o.h || 58,
+  `<span class="ico">${IC.hex}</span><span style="min-width:0;flex:1"><b>${name}</b>${o.sub ? `<small>${o.sub}</small>` : ''}</span>${o.st ? `<em class="st">${o.st}</em>` : ''}`,
+  { ...o, c: 'pod ' + (o.tone || '') + ' ' + (o.c || '') });
+const SVC = (x, y, w, name, sub, o = {}) => C(x, y, w, o.h || 60,
+  `<span class="ico">${IC.net}</span><span style="min-width:0"><b>${name}</b><small>${sub || ''}</small></span>`, { ...o, c: 'svc ' + (o.c || '') });
+const NODE2 = (x, y, w, h, label, o = {}) => E(x, y, w, h, 'zone node2 ' + (o.c || ''), `<span class="zl">${label}</span>`, { fx: o.d != null ? 'fade' : '', ...o });
+const CODE = (x, y, w, h, title, lines, o = {}) => {
+  const lh = o.lh || 40, fs = o.fs || 11.5, d0 = o.d0 ?? .6, st = o.st ?? .6;
+  let s = E(x, y, w, h, 'term', `<span class="dim"># ${esc(title)}</span>`, { d: .1, fx: 'fade' });
+  lines.forEach((l, i) => {
+    const hl = l.startsWith('!'), t = esc(hl ? l.slice(1) : l);
+    s += E(x + 14, y + 40 + i * lh, w - 28, lh - 8, 'term', `<span style="font-size:${fs}px">${hl ? `<span class="hl">${t}</span>` : t}</span>`,
+      { d: d0 + i * st, fx: 'type', t: .5, s: 'background:transparent;padding:0' });
+  });
+  return s;
+};
+const NOTE = (x, y, w, h, text, d) => C(x, y, w, h, `<span style="font-size:12px;line-height:1.2">${text}</span>`, { c: 'acc', d, fx: 'left' });
+const TERM = (x, y, w, h, lines, o = {}) => {
+  const lh = o.lh || 22; let s = E(x, y, w, h, 'term', '', { d: o.d ?? .1, fx: 'fade' });
+  lines.forEach((l, i) => s += E(x + 12, y + 9 + i * lh, w - 24, lh + 2, 'term', `<span style="font-size:${o.fs || 11.5}px">${l}</span>`,
+    { d: o.ds ? o.ds[i] : (o.d0 ?? .6) + i * (o.st ?? .8), fx: 'type', t: .5, s: 'background:transparent;padding:0' }));
+  return s;
+};
+const LN = (d, html, s = '') => `<div class="a fx-up" style="--d:${d}s;${s}">${html}</div>`;
+const PANEL = (x, y, w, h, cmd, body, d) => E(x, y, w, h, 'panel', `<div class="cc">${cmd}</div>${body}`, { d, fx: 'up' });
+/* slot-based pod that changes state: base + overlays */
+const LAYER = (x, y, w, name, st, tone, d, sub) => POD(x, y, w, name, { tone, st, sub, d, fx: 'fade', t: .35 });
+
 const CH = [
  { n: '02', name: 'Docker Commands', blurb: 'Install Docker, run containers, build an image and push it to Docker Hub.', scenes: [
   { t: 'Rent a Linux server', dur: 12,
@@ -745,8 +799,450 @@ const CH = [
       h += E(342, 336, 268, 36, 'pill g a fx-up', `${IC.check} store opens on :8889`, { d: 9.4 });
       return h;
     } }
+ ] },
+
+ { n: '08-01', name: 'Pods', blurb: 'Run your first Pod, read its logs, step inside and open it from your laptop.', scenes: [
+  { t: 'What is a Pod?', dur: 18,
+    p: 'A Pod is the smallest thing Kubernetes runs. It wraps one or more containers that share one network address, storage and lifecycle.',
+    cmds: [],
+    draw() {
+      let h = Z(10, 10, 620, 380, 'Kubernetes cluster', { d: .1 }) + NODE2(24, 42, 592, 334, 'Worker node', { d: .3 });
+      h += E(196, 76, 248, 212, 'zone', '<span class="zl">Pod: catalog-pod</span>', { d: .8 });
+      h += C(214, 122, 212, 66, `<span class="ico">${IC.box}</span><span><b>container: catalog</b><small>your app</small></span>`, { d: 1.4 });
+      h += E(214, 206, 212, 58, 'slot', 'optional second container', { d: 2, fx: 'fade' });
+      h += C(36, 106, 146, 80, `<span class="ico">${IC.net}</span><span><b>One IP address</b><small>shared by its containers</small></span>`, { d: 2.8, fx: 'left' });
+      h += C(458, 106, 150, 80, `<span class="ico">${IC.db}</span><span><b>Shared storage</b><small>volumes they can both use</small></span>`, { d: 3.8, fx: 'right' });
+      h += C(196, 308, 248, 56, `<span class="ico">${IC.gear}</span><span><b>Same lifecycle</b><small>scheduled and stopped together</small></span>`, { d: 4.8, fx: 'up' });
+      h += SVG(AR(182, 146, 196, 146, 3.2, 'ch', .4) + AR(458, 146, 444, 146, 4.2, 'ch', .4) + AR(320, 308, 320, 290, 5.2, 'ch', .4));
+      h += E(400, 14, 216, 24, 'pill ac', 'smallest unit in Kubernetes', { d: 6.4, fx: 'fade' });
+      return h;
+    } },
+  { t: 'Write the Pod manifest', dur: 24,
+    p: 'A manifest is a YAML file that describes what you want. This one asks for one Pod that runs the catalog container, with CPU and memory settings and a health check.',
+    cmds: ['cat 01_catalog_pod.yaml'],
+    draw() {
+      const L = ['kind: Pod', 'name: catalog-pod', 'image: ...retail-store-sample-catalog:1.3.0', 'containerPort: 8080', 'requests: cpu 100m, memory 128Mi', 'limits: cpu 200m, memory 256Mi', 'readinessProbe: GET /health on 8080'];
+      let h = CODE(14, 14, 420, 372, '01_catalog_pod.yaml (simplified)', L, { lh: 44, fs: 11.5, st: 1 });
+      const N = ['What to create: a Pod', 'Its name', 'Which container image to run', 'The app listens on port 8080', 'The minimum it needs reserved', 'The most it may use', 'Kubernetes asks: are you ready?'];
+      N.forEach((n, i) => h += NOTE(446, 46 + i * 44, 180, 38, n, .8 + i * 1));
+      return h;
+    } },
+  { t: 'Deploy it and check status', dur: 20,
+    p: 'kubectl sends the manifest to the cluster. The Pod starts, Kubernetes calls /health to see if it is ready, and then the status changes to 1/1 Running.',
+    cmds: ['kubectl apply -f 01_catalog_pod.yaml', 'kubectl get pods'],
+    draw() {
+      let h = C(14, 100, 120, 90, `<div class="ic big">${IC.laptop}</div><b>kubectl</b>`, { c: 'col', d: .2 });
+      h += Z(160, 10, 470, 270, 'Kubernetes cluster', { d: .2 });
+      h += C(182, 56, 130, 50, `<span class="ico">${IC.server}</span><b>API server</b>`, { d: 2.2 });
+      h += NODE2(332, 40, 284, 228, 'Worker node', { d: .4 });
+      h += POD(348, 100, 252, 'catalog-pod', { tone: 'wait', st: '0/1 not ready', h: 66, d: 3.8 });
+      h += POD(348, 100, 252, 'catalog-pod', { st: '1/1 Running', h: 66, d: 7.6, fx: 'fade', t: .35 });
+      h += PILL(348, 196, 252, 28, 'readiness probe: GET /health', { c: 'l', d: 4.8, fx: 'fade' });
+      h += SVG(AR(134, 130, 182, 88, 1, 'ch', .6) + AR(312, 88, 348, 120, 3, 'ch', .6));
+      h += T(34, 196, 100, 'apply', { c: 'ctr mono acc b', d: 1 }) + DOT(134, 130, 182, 88, 1.2, .8);
+      h += DOT(474, 196, 474, 168, 5.6, .7) + DOT(474, 196, 474, 168, 6.6, .7);
+      h += TERM(14, 288, 616, 100, ['<span class="ps">$</span> kubectl apply -f 01_catalog_pod.yaml', 'pod/catalog-pod created', '<span class="ps">$</span> kubectl get pods', 'NAME          READY   STATUS    RESTARTS   AGE', 'catalog-pod   <span class="ok">1/1</span>     Running   0          25s'],
+        { lh: 18, fs: 10.5, ds: [.8, 3.2, 8.2, 9, 9.6] });
+      return h;
+    } },
+  { t: 'Look inside the Pod', dur: 26,
+    p: 'describe shows the Pod details. logs shows what the app prints. exec opens a shell inside the container. The logs also show Kubernetes calling /health again and again.',
+    cmds: ['kubectl describe pod catalog-pod', 'kubectl logs -f catalog-pod', 'kubectl exec -it catalog-pod -- sh', 'id', 'ls'],
+    draw() {
+      const mono = 'font:11px/1.5 var(--mono)';
+      let h = PANEL(14, 16, 198, 262, 'kubectl describe pod catalog-pod',
+        LN(1.6, '<b style="font-size:13px">Image</b><p>the container image</p>') + LN(2.6, '<b style="font-size:13px">Events</b><p>what happened to the Pod</p>') + LN(3.6, '<b style="font-size:13px">Probes</b><p>readiness: GET /health</p>') + LN(4.6, '<b style="font-size:13px">Resources</b><p>requests and limits</p>'), .4);
+      h += PANEL(222, 16, 198, 262, 'kubectl logs -f catalog-pod',
+        LN(6, `<div style="${mono}">Using in-memory database</div>`) + LN(7, `<div style="${mono}">Running database migration...</div>`) + LN(8, `<div style="${mono}">Database migration complete</div>`) +
+        LN(9.2, `<div style="${mono};color:var(--good)">GET "/health" 200</div>`) + LN(10.2, `<div style="${mono};color:var(--good)">GET "/health" 200</div>`) + LN(11.2, `<div style="${mono};color:var(--good)">GET "/health" 200</div>`), 5.4);
+      h += PANEL(430, 16, 198, 262, 'kubectl exec -it catalog-pod -- sh',
+        LN(13.6, `<div style="${mono}"><span style="color:var(--good)">sh-5.2$</span> id</div>`) + LN(14.8, `<div style="${mono}">uid=1000(appuser)<br>gid=1000(appuser)</div>`) + LN(16.4, `<div style="${mono}"><span style="color:var(--good)">sh-5.2$</span> ls</div>`) + LN(17.4, `<div style="${mono}">LICENSES.md  main</div>`), 12.8);
+      h += C(14, 298, 612, 80, `<span class="ico">${IC.check}</span><span><b>Logs confirm two things</b><small>The app started. Kubernetes keeps calling /health every few seconds.</small></span>`, { c: 'goodc', d: 18.4 });
+      return h;
+    } },
+  { t: 'Open it from your laptop', dur: 20,
+    p: 'A Pod lives inside the cluster. port-forward makes a tunnel from a port on your laptop to the Pod, so you can open it in your browser.',
+    cmds: ['kubectl port-forward pod/catalog-pod 7080:8080', 'http://localhost:7080/topology', 'http://localhost:7080/health', 'http://localhost:7080/catalog/products', 'http://localhost:7080/catalog/size', 'http://localhost:7080/catalog/tags'],
+    draw() {
+      let h = E(14, 24, 204, 230, 'browser', `<div class="bar">localhost:7080/topology</div><div style="padding:12px;display:grid;gap:8px">${[1, 2, 3, 4].map(i => `<div class="a fx-up" style="--d:${6 + i * .4}s;height:34px;border-radius:7px;background:var(--ch-soft)"></div>`).join('')}</div>`, { d: .2, fx: 'fade' });
+      h += T(14, 260, 204, 'Your laptop', { c: 'ctr sm mute', d: .3 });
+      h += Z(400, 14, 226, 270, 'Cluster', { d: .4 }) + POD(416, 110, 194, 'catalog-pod', { sub: 'port 8080', st: 'Running', h: 70, d: 1 });
+      h += SVG(`<path class="a fx-draw ch" pathLength="1" d="M218 145L416 145" style="--d:2s;--t:1.2s;stroke-dasharray:6 6"/>` + AR(218, 145, 416, 145, 2, 'ch', 1.2).replace(/<path[^>]*\/>/, ''));
+      h += PILL(244, 100, 150, 28, 'port-forward', { c: 'ac', d: 2.4 }) + T(224, 156, 180, '7080 on laptop to 8080 in Pod', { c: 'ctr sm mute wrap', d: 2.8, s: 'white-space:normal' });
+      h += DOT(218, 145, 416, 145, 4.2, 1) + DOT(416, 160, 218, 160, 5.4, 1);
+      ['/topology', '/health', '/catalog/products', '/catalog/size', '/catalog/tags'].forEach((u, i) => h += PILL(14 + i * 124, 310, 116, 30, u, { c: 'l', d: 7 + i * .6, s: 'font-size:11.5px' }));
+      h += T(14, 352, 612, 'Try each URL after localhost:7080', { c: 'ctr sm mute', d: 10.4 });
+      return h;
+    } },
+  { t: 'Clean up and remember', dur: 20,
+    p: 'Delete the Pod when you are done. A standalone Pod is not brought back by Kubernetes, which is why the next chapter moves to a Deployment.',
+    cmds: ['kubectl delete pod catalog-pod'],
+    draw() {
+      let h = POD(210, 24, 220, 'catalog-pod', { sub: 'Running', st: 'Running', h: 70, d: .2 });
+      h += E(210, 24, 220, 70, 'card dash a fx-fade', 'pod "catalog-pod" deleted', { d: 3.4, s: 'background:var(--stage)' });
+      h += CMDCHIP(190, 112, 260, 'kubectl delete pod catalog-pod', { d: 2 });
+      h += T(14, 160, 612, 'What to remember', { c: 'ctr b', d: 5 });
+      [['Smallest unit', 'A Pod is the smallest thing Kubernetes runs.', IC.hex], ['Shared by containers', 'One IP, shared storage, one lifecycle.', IC.net], ['Health and size', 'Probes check it. Requests and limits size it.', IC.gear]].forEach((r, i) =>
+        h += E(14 + i * 208, 194, 198, 150, 'card col', `<div class="ic big">${r[2]}</div><b>${r[0]}</b><small>${r[1]}</small>`, { d: 5.6 + i * 1.6, fx: 'up' }));
+      h += T(14, 360, 612, 'Next: Deployments', { c: 'ctr b acc', d: 11 });
+      return h;
+    } }
+ ] },
+
+ { n: '08-02', name: 'Deployments', blurb: 'Keep Pods running, scale them, update without downtime and roll back.', scenes: [
+  { t: 'Why a Deployment?', dur: 20,
+    p: 'A Deployment keeps the number of Pods you asked for. If a Pod dies, its ReplicaSet makes a new one. You manage the Deployment, Kubernetes manages the rest.',
+    cmds: [],
+    draw() {
+      let h = C(225, 10, 190, 54, `<span class="ico">${IC.file}</span><b>Deployment: catalog</b>`, { c: 'acc', d: .3 });
+      h += C(225, 100, 190, 54, `<span class="ico">${IC.gear}</span><b>ReplicaSet</b>`, { d: 1.4 });
+      h += SVG(AR(320, 64, 320, 100, .9, 'ch', .4) + AR(320, 154, 110, 226, 2, 'ch', .5) + AR(320, 154, 320, 226, 2.2, 'ch', .5) + AR(320, 154, 530, 226, 2.4, 'ch', .5));
+      h += T(332, 72, 80, 'manages', { c: 'sm mute', d: 1.2 }) + T(380, 166, 100, 'creates', { c: 'sm mute', d: 2.2 });
+      h += POD(20, 230, 180, 'catalog-6d4f-a1b2c', { sub: 'Running', d: 3 });
+      h += POD(230, 230, 180, 'catalog-6d4f-k9x2p', { sub: 'Running', d: 3.4, });
+      h += E(230, 230, 180, 58, 'card pod bad a fx-blip', '<b style="font:600 12px var(--mono)">crashed</b>', { d: 6, t: 2.6 });
+      h += POD(440, 230, 180, 'catalog-6d4f-m3n4q', { sub: 'Running', d: 3.8 });
+      h += E(230, 230, 180, 58, 'card dash a fx-fade', 'replacing...', { d: 8.2 });
+      h += POD(230, 230, 180, 'catalog-6d4f-z7w5r', { sub: 'Running (new)', d: 9.2 });
+      h += C(14, 318, 612, 60, `<span class="ico">${IC.check}</span><b>A Pod died, so the ReplicaSet created a new one. You did nothing.</b>`, { c: 'goodc', d: 10.6 });
+      return h;
+    } },
+  { t: 'The Deployment manifest', dur: 26,
+    p: 'The manifest says how many Pods you want, how to update them, which Pods belong to it, which image to run, and how to keep them healthy and safe.',
+    cmds: ['kubectl apply -f 01_catalog_deployment.yaml'],
+    draw() {
+      const L = ['kind: Deployment', 'replicas: 1', 'strategy: RollingUpdate, maxUnavailable: 1', 'selector: app.kubernetes.io/name: catalog', 'image: ...retail-store-sample-catalog:1.0.0', 'readinessProbe + livenessProbe: /health', 'requests 100m/256Mi, limits 200m/256Mi', 'securityContext: non-root, read-only, drop ALL'];
+      let h = CODE(14, 14, 430, 372, '01_catalog_deployment.yaml (simplified)', L, { lh: 40, fs: 11, st: .9 });
+      const N = ['A Deployment', 'How many Pods', 'Replace Pods gradually', 'Which Pods it owns (labels)', 'Version to run', 'Two health checks', 'CPU and memory', 'Safe, least-privilege'];
+      N.forEach((n, i) => h += NOTE(456, 44 + i * 40, 170, 34, n, .7 + i * .9));
+      return h;
+    } },
+  { t: 'Two health checks', dur: 26,
+    p: 'Readiness asks: is this Pod ready for traffic? If not, traffic stops going to it. Liveness asks: is it still alive? If not, the container is restarted. Tip: use initialDelaySeconds or a startupProbe for slow starters.',
+    cmds: ['kubectl describe pod <pod-name>'],
+    draw() {
+      let h = POD(14, 160, 150, 'catalog', { sub: 'one Pod', h: 70, d: .2 });
+      h += E(184, 10, 442, 180, 'card', `<div style="width:100%"><b>Readiness probe</b><small>Is it ready for traffic?</small></div>`, { d: .6, fx: 'fade', s: 'align-items:flex-start' });
+      [[1.6, 1], [2.6, 1], [3.6, 0]].forEach((r, i) => h += E(200 + i * 56, 80, 44, 44, '', TICK(!!r[1]), { d: r[0], fx: 'pop' }));
+      h += C(374, 72, 242, 60, `<span style="font-size:12.5px;line-height:1.25"><b>Fails: no traffic</b><br>The Pod leaves the Service until it is healthy again.</span>`, { c: 'warnc', d: 4.6 });
+      h += E(184, 206, 442, 180, 'card', `<div style="width:100%"><b>Liveness probe</b><small>Is it still alive?</small></div>`, { d: 7, fx: 'fade', s: 'align-items:flex-start' });
+      [[8, 1], [9, 0], [9.8, 0], [10.6, 0]].forEach((r, i) => h += E(200 + i * 56, 276, 44, 44, '', TICK(!!r[1]), { d: r[0], fx: 'pop' }));
+      h += C(430, 268, 186, 60, `<span class="ico spin">${IC.gear}</span><span style="font-size:12.5px;line-height:1.25"><b>Fails again and again</b><br>kubelet restarts it</span>`, { c: 'badc', d: 11.8 });
+      h += SVG(AR(164, 190, 184, 100, .8, 'ch', .4) + AR(164, 210, 184, 300, 7.2, 'ch', .4));
+      return h;
+    } },
+  { t: 'Scale up and down', dur: 22,
+    p: 'Change the number of Pods with one command. Scale up to 3 and two more Pods appear. Scale back to 1 and the extra Pods are stopped gracefully.',
+    cmds: ['kubectl scale deployment catalog --replicas=3', 'kubectl get pods -o wide', 'kubectl scale deployment catalog --replicas=1'],
+    draw() {
+      let h = C(14, 14, 612, 70, `<span class="ico">${IC.file}</span><b>Deployment: catalog</b><span style="margin-left:auto;position:relative;width:170px;height:44px">
+        <span class="card col" style="position:absolute;inset:0;border-radius:10px"><b style="font-size:17px">replicas: 1</b></span>
+        <span class="card col acc a fx-blip" style="--d:3s;--t:6s;position:absolute;inset:0;border-radius:10px"><b style="font-size:17px">replicas: 3</b></span></span>`, { d: .2, fx: 'fade' });
+      h += CMDCHIP(14, 100, 290, 'kubectl scale ... --replicas=3', { d: 2.4, c: '' }) + CMDCHIP(336, 100, 290, 'kubectl scale ... --replicas=1', { d: 9.4 });
+      h += POD(20, 170, 180, 'catalog-6d4f-a1b2c', { sub: 'Running', d: .8 });
+      h += POD(230, 170, 180, 'catalog-6d4f-k9x2p', { sub: 'Running', d: 4, s: '' });
+      h += POD(440, 170, 180, 'catalog-6d4f-m3n4q', { sub: 'Running', d: 4.8 });
+      h += E(230, 170, 180, 58, 'card dash a fx-fade', 'stopped', { d: 10.6, s: 'background:var(--stage)' }) + E(440, 170, 180, 58, 'card dash a fx-fade', 'stopped', { d: 11.4, s: 'background:var(--stage)' });
+      h += T(14, 270, 612, 'Up: new Pods start. Down: extra Pods shut down gracefully.', { c: 'ctr b', d: 12.6 });
+      h += C(14, 316, 612, 60, `<span class="ico">${IC.check}</span><b>One number changes. Kubernetes does the rest.</b>`, { c: 'goodc', d: 13.4 });
+      return h;
+    } },
+  { t: 'Rolling update: no downtime', dur: 30,
+    p: 'Change the image from 1.0.0 to 1.3.0. Kubernetes starts one new Pod, waits until it is ready, then stops one old Pod, and repeats. The app stays available the whole time.',
+    cmds: ['kubectl scale deployment catalog --replicas=3', 'kubectl rollout history deployment/catalog', 'kubectl set image deployment/catalog catalog=public.ecr.aws/aws-containers/retail-store-sample-catalog:1.3.0', 'kubectl rollout status deployment/catalog', 'kubectl get pods -o wide', 'kubectl describe pod <pod-name> | grep Image'],
+    draw() {
+      const cnt = (x, base, ov) => `<span style="position:relative;display:block;width:60px;height:34px;margin-left:auto">${`<b class="card col" style="position:absolute;inset:0;border-radius:8px;font-size:18px;padding:0">${base}</b>` + ov.map(o => `<b class="card col acc a fx-fade" style="--d:${o[1]}s;position:absolute;inset:0;border-radius:8px;font-size:18px;padding:0">${o[0]}</b>`).join('')}</span>`;
+      let h = E(14, 10, 612, 28, 'pill', 'kubectl set image deployment/catalog ... :1.3.0', { d: .3, fx: 'fade', s: 'justify-content:flex-start;border-radius:8px;font-size:12px' });
+      h += C(14, 52, 300, 64, `<span><b>Old ReplicaSet</b><small>image 1.0.0</small></span>${cnt(0, 3, [[2, 3.6], [1, 7.6], [0, 11.6]])}`, { d: .6 });
+      h += C(326, 52, 300, 64, `<span><b>New ReplicaSet</b><small>image 1.3.0</small></span>${cnt(0, 0, [[1, 5.4], [2, 9.4], [3, 13.4]])}`, { c: 'goodc', d: .8 });
+      [0, 1, 2].forEach(i => {
+        const x = 20 + i * 210;
+        h += POD(x, 150, 180, 'catalog', { sub: 'v1.0.0', st: 'old', tone: 'v1', d: 1 + i * .2 });
+        h += POD(x, 150, 180, 'catalog', { sub: 'v1.3.0', st: 'starting', tone: 'wait', d: 3.6 + i * 4, fx: 'fade', t: .35 });
+        h += POD(x, 150, 180, 'catalog', { sub: 'v1.3.0', st: 'Running', d: 5.4 + i * 4, fx: 'fade', t: .35 });
+      });
+      h += T(14, 230, 612, 'One Pod at a time: start new, wait until ready, stop old', { c: 'ctr b', d: 4 });
+      h += C(14, 268, 300, 100, `<span class="ico">${IC.shield}</span><span><b>maxUnavailable: 1</b><small>at most one Pod is down during the update</small></span>`, { d: 14.2 });
+      h += C(326, 268, 300, 100, `<span class="ico">${IC.check}</span><span><b>Zero downtime</b><small>users never notice the upgrade</small></span>`, { c: 'goodc', d: 15.2 });
+      return h;
+    } },
+  { t: 'Roll back', dur: 24,
+    p: 'Something wrong with the new version? One command goes back to the previous one. You can also pick a specific revision from the history.',
+    cmds: ['kubectl rollout undo deployment/catalog', 'kubectl rollout history deployment/catalog', 'kubectl rollout undo deployment/catalog --to-revision=<X>', 'kubectl describe deployment catalog | grep Image'],
+    draw() {
+      let h = C(14, 14, 190, 76, `<span><b>Revision 1</b><small>image 1.0.0</small></span>`, { d: .3 });
+      h += C(225, 14, 190, 76, `<span><b>Revision 2</b><small>image 1.3.0</small></span>`, { c: 'warnc', d: 1.6 });
+      h += C(436, 14, 190, 76, `<span><b>Back to 1.0.0</b><small>after the undo</small></span>`, { c: 'goodc', d: 7 });
+      h += SVG(AR(204, 52, 225, 52, 1.2, 'ch', .3) + AR(415, 52, 436, 52, 6.4, 'ch', .3));
+      h += E(228, 96, 184, 26, 'pill w a fx-fade', 'problem found!', { d: 3.4 }) + CMDCHIP(420, 96, 206, 'kubectl rollout undo', { d: 6, c: '' });
+      [0, 1, 2].forEach(i => {
+        const x = 20 + i * 210;
+        h += POD(x, 160, 180, 'catalog', { sub: 'v1.3.0', st: 'Running', d: 2 + i * .2 });
+        h += POD(x, 160, 180, 'catalog', { sub: 'v1.0.0', st: 'starting', tone: 'wait', d: 7.2 + i * 3, fx: 'fade', t: .35 });
+        h += POD(x, 160, 180, 'catalog', { sub: 'v1.0.0', st: 'Running', tone: 'v1', d: 8.6 + i * 3, fx: 'fade', t: .35 });
+      });
+      h += C(14, 254, 612, 64, `<span class="ico">${IC.gear}</span><span><b>Need an older version?</b><small class="mono">kubectl rollout undo ... --to-revision=&lt;X&gt;</small></span>`, { d: 14 });
+      h += C(14, 330, 612, 54, `<span class="ico">${IC.check}</span><b>Same rolling steps, in the other direction. No downtime.</b>`, { c: 'goodc', d: 16 });
+      return h;
+    } },
+  { t: 'Run it safely, then clean up', dur: 22,
+    p: 'The manifest also locks the container down: it runs as a normal user, cannot write to its filesystem, and has no extra Linux powers. Finish by deleting the Deployment. Its Pods go with it.',
+    cmds: ['kubectl describe pod <pod-name>', 'kubectl delete deployment catalog'],
+    draw() {
+      let h = E(216, 110, 208, 170, 'zone', '<span class="zl">Pod: catalog</span>', { d: .3 });
+      h += C(232, 156, 176, 70, `<div class="ic big a fx-pop" style="--d:7s">${IC.shield}</div><span><b>container</b><small>locked down</small></span>`, { d: .8 });
+      const S = [[14, 20, 'runAsNonRoot: true', 'does not run as root'], [14, 200, 'readOnlyRootFilesystem', 'cannot write files'], [436, 20, 'drop ALL capabilities', 'no extra Linux powers'], [436, 200, 'fsGroup: 1000', 'shared files stay readable']];
+      S.forEach((s, i) => { h += C(s[0], s[1], 190, 84, `<span><b style="font-size:13px">${s[2]}</b><small>${s[3]}</small></span>`, { c: 'acc', d: 1.6 + i * 1.3, fx: s[0] < 200 ? 'left' : 'right' }); });
+      h += SVG(AR(204, 62, 236, 166, 2, 'ch', .5) + AR(204, 242, 236, 216, 3.3, 'ch', .5) + AR(436, 62, 404, 166, 4.6, 'ch', .5) + AR(436, 242, 404, 216, 5.9, 'ch', .5));
+      h += CMDCHIP(154, 320, 332, 'kubectl delete deployment catalog', { d: 10 });
+      h += T(14, 358, 612, 'Deleting the Deployment removes its ReplicaSet and Pods too.', { c: 'ctr sm mute', d: 11 });
+      return h;
+    } }
+ ] },
+
+ { n: '08-03', name: 'Services', blurb: 'Give Pods one stable address and reach them by name.', scenes: [
+  { t: 'Pod IPs keep changing', dur: 18,
+    p: 'Every Pod gets its own IP address, and a new Pod gets a new one. If another app remembers a Pod IP, it breaks the moment that Pod is replaced.',
+    cmds: ['kubectl get pods -o wide'],
+    draw() {
+      let h = C(14, 150, 120, 90, `<div class="ic big">${IC.laptop}</div><b>Another app</b>`, { c: 'col', d: .2 });
+      h += POD(320, 30, 240, 'catalog pod 1', { sub: 'IP 10.0.11.45', d: .6 });
+      h += POD(320, 160, 240, 'catalog pod 2', { sub: 'IP 10.0.12.18', d: .9 });
+      h += E(320, 160, 240, 58, 'card dash a fx-gone', '', { d: 4 });
+      h += POD(320, 290, 240, 'catalog pod 3', { sub: 'IP 10.0.13.29', d: 1.2 });
+      h += E(320, 160, 240, 58, 'card pod bad a fx-blip', '<b style="font:600 12px var(--mono)">restarted</b>', { d: 3.4, t: 2.2 });
+      h += POD(320, 160, 240, 'catalog pod 2', { sub: 'new IP!', tone: 'wait', d: 5.6, fx: 'fade' });
+      h += SVG(AR(134, 195, 320, 190, 1.8, 'ch', .8));
+      h += T(150, 160, 160, '10.0.12.18', { c: 'ctr mono sm acc', d: 2.2 });
+      h += E(152, 200, 160, 30, 'pill r a fx-pop', `${IC.x} connection fails`, { d: 6.4 });
+      h += T(14, 290, 290, 'We need one stable address.', { c: 'lg acc', d: 8, s: 'white-space:normal' });
+      return h;
+    } },
+  { t: 'A Service gives one stable address', dur: 26,
+    p: 'A Service picks its Pods by label, not by IP. Every Pod with the matching label joins automatically. The ClusterIP of the Service never changes.',
+    cmds: ['kubectl apply -f 02_catalog_clusterip_service.yaml', 'kubectl get svc', 'kubectl describe svc catalog-service'],
+    draw() {
+      let h = CODE(14, 10, 262, 232, '02_catalog_service.yaml', ['kind: Service', 'name: catalog-service', 'type: ClusterIP', 'selector: name=catalog', 'port: 8080 to 8080'], { lh: 36, fs: 10.5, st: .8 });
+      h += SVC(300, 14, 326, 'catalog-service', 'ClusterIP · port 8080/TCP', { h: 62, d: 5 });
+      ['catalog', 'catalog', 'catalog', 'other'].forEach((n, i) => {
+        const x = 284 + i * 86, ok = n === 'catalog';
+        h += POD(x, 150, 80, 'Pod', { sub: ok ? 'catalog' : 'other', h: 62, tone: ok ? '' : 'dim', d: 6 + i * .3, s: 'flex-direction:column;align-items:flex-start;gap:2px;font-size:10px' });
+        h += ok ? SVG(AR(463, 76, x + 41, 150, 7 + i * .5, 'ch', .5)) : SVG(AR(463, 76, x + 41, 150, 9, 'mu', .5));
+      });
+      h += E(548, 120, 78, 24, 'pill r a fx-pop', `${IC.x} ignored`, { d: 10, s: 'font-size:10.5px' });
+      h += TERM(14, 262, 612, 124, ['<span class="ps">$</span> kubectl get svc', 'NAME              TYPE        CLUSTER-IP   PORT(S)', 'catalog-service   ClusterIP   <span class="ok">10.x.x.x</span>     8080/TCP', '', '<span class="dim">The ClusterIP stays the same even when Pods restart.</span>'], { lh: 20, fs: 11, ds: [11, 12, 12.6, 13, 14] });
+      return h;
+    } },
+  { t: 'EndpointSlices track the Pods', dur: 24,
+    p: 'Behind the scenes Kubernetes keeps an EndpointSlice: the live list of Pod IPs for the Service. When a Pod restarts with a new IP, the list updates by itself.',
+    cmds: ['kubectl get pods -o wide', 'kubectl get endpointslices -l kubernetes.io/service-name=catalog-service'],
+    draw() {
+      let h = SVC(8, 150, 178, 'catalog-service', 'stable address', { h: 72, d: .2, c: 'tiny' });
+      h += E(196, 50, 208, 236, 'card', `<div style="width:100%;height:100%;display:flex;flex-direction:column;gap:6px"><b>EndpointSlice</b><small>addresses: IPv4 · port 8080</small>
+        <div class="mono a fx-up" style="--d:1.8s;background:var(--bg);border-radius:6px;padding:6px 8px;font-size:12px">10.0.11.45</div>
+        <div class="mono" style="position:relative;height:28px"><span style="position:absolute;inset:0;background:var(--bg);border-radius:6px;padding:6px 8px;font-size:12px">10.0.12.18</span><span class="a fx-fade" style="--d:7s;position:absolute;inset:0;background:var(--warn-soft);border:1.5px solid var(--warn);border-radius:6px;padding:4px 8px;font-size:12px">new IP (updated)</span></div>
+        <div class="mono a fx-up" style="--d:2.6s;background:var(--bg);border-radius:6px;padding:6px 8px;font-size:12px">10.0.13.29</div></div>`, { d: .8, s: 'align-items:flex-start' });
+      h += POD(440, 20, 186, 'catalog pod 1', { sub: '10.0.11.45', d: 3.4 }) + POD(440, 128, 186, 'catalog pod 2', { sub: '10.0.12.18', d: 3.8 });
+      h += E(440, 128, 186, 58, 'card pod bad a fx-blip', '<b style="font:600 12px var(--mono)">restarted</b>', { d: 5.4, t: 1.8 });
+      h += POD(440, 128, 186, 'catalog pod 2', { sub: 'new IP', tone: 'wait', d: 7, fx: 'fade' }) + POD(440, 236, 186, 'catalog pod 3', { sub: '10.0.13.29', d: 4.2 });
+      h += SVG(AR(186, 186, 194, 186, 1, 'ch', .3) + AR(404, 86, 440, 49, 3.4, 'ch', .4) + AR(404, 186, 440, 157, 3.8, 'ch', .4) + AR(404, 250, 440, 265, 4.2, 'ch', .4));
+      h += C(14, 316, 176, 64, `<span style="font-size:12px;line-height:1.25"><b>Selector labels</b><br>find the Pods</span>`, { d: 8.6, fx: 'up' });
+      h += C(204, 316, 422, 64, `<span class="ico">${IC.check}</span><b>The Service always routes to healthy, matching Pods.</b>`, { c: 'goodc', d: 9.6 });
+      return h;
+    } },
+  { t: 'Call it by name', dur: 26,
+    p: 'Inside the cluster, any Pod can reach the catalog by the Service name. The Service spreads the calls over the Pods behind it. The answer shows the app uses in-memory data.',
+    cmds: ['kubectl run test --image=curlimages/curl -it --rm -- sh', 'curl http://catalog-service:8080/topology'],
+    draw() {
+      let h = POD(14, 120, 150, 'test (curl)', { sub: 'temporary Pod', h: 70, d: .2 });
+      h += SVC(206, 120, 204, 'catalog-service', 'port 8080', { h: 70, d: 1.4 });
+      ['catalog pod 1', 'catalog pod 2', 'catalog pod 3'].forEach((n, i) => h += POD(454, 20 + i * 86, 172, n, { sub: 'Running', d: 2.4 + i * .3 }));
+      h += SVG(AR(164, 155, 206, 155, 1.8, 'ch', .4) + AR(410, 140, 454, 50, 3.6, 'ch', .4) + AR(410, 155, 454, 136, 3.9, 'ch', .4) + AR(410, 170, 454, 222, 4.2, 'ch', .4));
+      h += DOT(164, 155, 206, 155, 5, .6) + DOT(410, 155, 454, 49, 5.7, .7) + DOT(164, 155, 206, 155, 7, .6) + DOT(410, 155, 454, 135, 7.7, .7) + DOT(164, 155, 206, 155, 9, .6) + DOT(410, 155, 454, 221, 9.7, .7);
+      h += E(14, 206, 200, 28, 'pill ac a fx-fade', 'use the name, not an IP', { d: 3 });
+      h += TERM(14, 290, 612, 96, ['<span class="ps">$</span> curl http://catalog-service:8080/topology', '{"databaseEndpoint":"N/A","persistenceProvider":"in-memory"}'], { lh: 26, fs: 11.5, ds: [11, 13] });
+      return h;
+    } },
+  { t: 'DNS names and clean up', dur: 26,
+    p: 'Kubernetes DNS gives every Service a full name: service name, then namespace, then svc, then the cluster domain. The short name works inside the same namespace.',
+    cmds: ['kubectl run dns-test --image=busybox:1.28 -it --rm', 'nslookup catalog-service', 'kubectl delete -f catalog_k8s_manifests'],
+    draw() {
+      const B = [[14, 200, 'catalog-service', 'Service name'], [226, 110, 'default', 'Namespace'], [348, 70, 'svc', 'Services'], [430, 196, 'cluster.local', 'Cluster domain']];
+      let h = '';
+      B.forEach((b, i) => {
+        h += E(b[0], 40, b[1], 64, 'card col acc', `<b class="mono" style="font-size:${i === 3 ? 17 : 18}px">${b[2]}</b>`, { d: .6 + i * 1.6, fx: 'down' });
+        h += T(b[0], 116, b[1], b[3], { c: 'ctr sm mute', d: 1 + i * 1.6 });
+      });
+      [[214], [336], [418]].forEach((d, i) => h += T(d[0], 52, 14, '.', { c: 'lg', d: 1.4 + i * 1.6 }));
+      h += TERM(14, 168, 612, 100, ['<span class="ps">$</span> nslookup catalog-service', 'catalog-service.default.svc.cluster.local', '<span class="dim">The same name works from every Pod in the namespace.</span>'], { lh: 26, fs: 12, ds: [7.6, 9, 10.4] });
+      h += CMDCHIP(14, 292, 330, 'kubectl delete -f catalog_k8s_manifests', { d: 12 });
+      h += C(14, 330, 612, 54, `<span class="ico">${IC.check}</span><b>Deleting the manifests removes the Service and the Deployment.</b>`, { c: 'goodc', d: 13 });
+      return h;
+    } }
+ ] },
+
+ { n: '08-04', name: 'ConfigMap', blurb: 'Keep app settings outside the image and inject them as environment variables.', scenes: [
+  { t: 'Keep settings outside the image', dur: 20,
+    p: 'If settings are baked into the image, every change needs a rebuild. A ConfigMap keeps settings in the cluster, next to the app. Change the settings without touching the image.',
+    cmds: [],
+    draw() {
+      let h = E(10, 10, 300, 380, 'zone', '<span class="zl" style="color:var(--bad)">Settings inside the image</span>', { d: .2, s: 'border-color:var(--bad)' });
+      h += C(34, 60, 252, 100, `<span class="ico">${IC.cube}</span><span><b>image</b><small>app + settings baked in</small></span>`, { c: 'badc', d: .8 });
+      h += E(34, 180, 252, 30, 'pill r a fx-down', 'change a setting...', { d: 2.4 });
+      h += C(34, 226, 252, 64, `<span class="ico spin">${IC.gear}</span><b>rebuild image, push, redeploy</b>`, { c: 'badc', d: 3.6 });
+      h += E(34, 308, 252, 60, 'card dash a fx-fade', 'slow and risky', { d: 5, s: 'color:var(--bad)' });
+      h += E(330, 10, 300, 380, 'zone', '<span class="zl" style="color:var(--good)">Settings in a ConfigMap</span>', { d: .4, s: 'border-color:var(--good)' });
+      h += C(354, 60, 252, 70, `<span class="ico">${IC.cube}</span><span><b>image</b><small>never changes</small></span>`, { d: 1.6 });
+      h += C(354, 146, 252, 100, `<span class="ico">${IC.file}</span><span><b>ConfigMap: catalog</b><small>PROVIDER, DB_NAME, USER ...</small></span>`, { c: 'acc', d: 2.6 });
+      h += E(354, 264, 252, 30, 'pill g a fx-down', 'change a setting...', { d: 6.4 });
+      h += C(354, 308, 252, 60, `<span class="ico">${IC.check}</span><b>edit the ConfigMap, restart</b>`, { c: 'goodc', d: 7.6 });
+      return h;
+    } },
+  { t: 'Write the ConfigMap', dur: 24,
+    p: 'A ConfigMap is a list of key and value pairs. Even the default values are written out on purpose: this is Configuration as Code, so every setting is visible in a manifest.',
+    cmds: ['cat 03_catalog_configmap.yaml'],
+    draw() {
+      const L = ['kind: ConfigMap', 'name: catalog', 'RETAIL_CATALOG_PERSISTENCE_PROVIDER: "in-memory"', 'RETAIL_CATALOG_PERSISTENCE_ENDPOINT: ""', 'RETAIL_CATALOG_PERSISTENCE_DB_NAME: "catalogdb"', 'RETAIL_CATALOG_PERSISTENCE_USER: "catalog_user"', 'RETAIL_CATALOG_PERSISTENCE_PASSWORD: ""', 'RETAIL_CATALOG_PERSISTENCE_CONNECT_TIMEOUT: "5"'];
+      let h = CODE(14, 14, 440, 372, '03_catalog_configmap.yaml', L, { lh: 40, fs: 10.5, st: .9 });
+      h += NOTE(466, 46, 160, 40, 'A ConfigMap named catalog', .8);
+      h += NOTE(466, 126, 160, 72, 'Six settings: the database type, where it is, its name, user, password and timeout', 3.4);
+      h += NOTE(466, 290, 160, 72, 'Defaults written out on purpose: Configuration as Code', 7.4);
+      return h;
+    } },
+  { t: 'Hand it to the Deployment', dur: 30,
+    p: 'envFrom tells the Deployment to load every key of the ConfigMap as an environment variable. Check it with env inside the Pod. Delete everything with one command when done.',
+    cmds: ['kubectl apply -f catalog_k8s_manifests/', 'kubectl exec -it <catalog-pod-name> -- env', 'kubectl delete -f catalog_k8s_manifests/'],
+    draw() {
+      let h = C(14, 24, 172, 254, `<div style="width:100%"><b>ConfigMap: catalog</b>${['PROVIDER', 'ENDPOINT', 'DB_NAME', 'USER', 'PASSWORD', 'CONNECT_TIMEOUT'].map((k, i) => `<div class="mono a fx-left" style="--d:${.6 + i * .3}s;margin-top:6px;background:var(--bg);border-radius:6px;padding:4px 7px;font-size:10.5px">${k}</div>`).join('')}</div>`, { c: 'acc', d: .2, fx: 'fade', s: 'align-items:flex-start' });
+      h += SVG(AR(186, 150, 250, 150, 3, 'ch', .7));
+      h += E(182, 100, 72, 40, 'pill ac a fx-fade', 'envFrom', { d: 3.6, s: 'font-size:11px' });
+      ['a', 'b', 'c', 'd'].forEach((_, i) => h += DOT(186, 150, 250, 150, 3.8 + i * .5, .7));
+      h += E(250, 24, 376, 254, 'zone', '<span class="zl">Pod: catalog</span>', { d: .4 });
+      h += TERM(266, 64, 344, 198, ['<span class="ps">$</span> kubectl exec -it &lt;pod&gt; -- env', 'RETAIL_CATALOG_PERSISTENCE_PROVIDER=in-memory', 'RETAIL_CATALOG_PERSISTENCE_DB_NAME=catalogdb', 'RETAIL_CATALOG_PERSISTENCE_USER=catalog_user', 'RETAIL_CATALOG_PERSISTENCE_CONNECT_TIMEOUT=5', 'RETAIL_CATALOG_PERSISTENCE_ENDPOINT=', 'RETAIL_CATALOG_PERSISTENCE_PASSWORD='], { lh: 24, fs: 10, ds: [5.6, 7, 8, 9, 10, 11, 12] });
+      h += C(14, 298, 612, 86, `<span class="ico">${IC.check}</span><span><b>All six settings arrive as environment variables.</b><small>Change the ConfigMap, not the image.</small></span>`, { c: 'goodc', d: 13.4 });
+      return h;
+    } }
+ ] },
+
+ { n: '08-05', name: 'StatefulSet', blurb: 'Run MySQL with stable Pod names, a headless Service and ordered scaling.', scenes: [
+  { t: 'Deployment Pods vs StatefulSet Pods', dur: 24,
+    p: 'Deployment Pods are interchangeable and get random names. StatefulSet Pods have stable names and numbers: catalog-mysql-0, -1, -2. Replace one and it comes back with the same name.',
+    cmds: [],
+    draw() {
+      let h = Z(10, 14, 300, 300, 'Deployment', { d: .1 }) + Z(330, 14, 300, 300, 'StatefulSet', { d: .1 });
+      ['catalog-6d4f-a1b2c', 'catalog-6d4f-k9x2p', 'catalog-6d4f-m3n4q'].forEach((n, i) => h += POD(28, 56 + i * 82, 264, n, { sub: 'random name', d: .6 + i * .3 }));
+      ['catalog-mysql-0', 'catalog-mysql-1', 'catalog-mysql-2'].forEach((n, i) => h += POD(348, 56 + i * 82, 264, n, { sub: 'stable name', d: 1.2 + i * .3 }));
+      h += E(28, 138, 264, 58, 'card pod bad a fx-blip', '<b style="font:600 12px var(--mono)">deleted</b>', { d: 5, t: 2.4 });
+      h += E(348, 138, 264, 58, 'card pod bad a fx-blip', '<b style="font:600 12px var(--mono)">deleted</b>', { d: 5, t: 2.4 });
+      h += POD(28, 138, 264, 'catalog-6d4f-x9y8z', { sub: 'NEW random name', tone: 'wait', d: 7.6, fx: 'fade' });
+      h += POD(348, 138, 264, 'catalog-mysql-1', { sub: 'same name again', tone: 'v1', d: 7.6, fx: 'fade' });
+      h += C(10, 330, 300, 56, `<b>Interchangeable Pods</b>`, { d: 9, fx: 'up' }) + C(330, 330, 300, 56, `<b>Each Pod keeps its identity</b>`, { c: 'acc', d: 9.6, fx: 'up' });
+      return h;
+    } },
+  { t: 'Point the app at MySQL', dur: 32,
+    p: 'Update the ConfigMap so the catalog app uses MySQL at catalog-mysql:3306. A headless Service gives MySQL a name, and the StatefulSet runs the MySQL Pod. The app logs show it found the database Pod.',
+    cmds: ['kubectl apply -f catalog_k8s_manifests', 'kubectl get statefulsets', 'kubectl get pods -o wide', 'kubectl get svc', 'kubectl logs -f deploy/catalog'],
+    draw() {
+      let h = C(14, 14, 230, 90, `<span class="ico">${IC.file}</span><span><b>ConfigMap: catalog</b><small style="font-size:11px">PROVIDER: mysql<br>ENDPOINT: catalog-mysql:3306</small></span>`, { c: 'acc', d: .2 });
+      h += POD(14, 190, 230, 'catalog (app)', { sub: 'Deployment', h: 70, d: 2 });
+      h += SVC(272, 190, 176, 'catalog-mysql', 'headless Service', { h: 70, d: 4, c: 'tiny' });
+      h += E(470, 120, 156, 160, 'zone', '<span class="zl">StatefulSet</span>', { d: 6 });
+      h += POD(480, 156, 140, 'catalog-mysql-0', { sub: 'mysql:8.0', h: 60, d: 6.6, c: 'tiny' });
+      h += E(482, 224, 132, 44, 'slot', 'emptyDir storage', { d: 7.2, fx: 'fade', s: 'font-size:11px' });
+      h += SVG(AR(129, 104, 129, 190, 1.2, 'ch', .5) + AR(244, 225, 272, 225, 3.4, 'ch', .5) + AR(448, 225, 482, 190, 5.6, 'ch', .5));
+      h += E(140, 126, 90, 22, 'pill ac a fx-fade', 'envFrom', { d: 1.6, s: 'font-size:10.5px' });
+      h += DOT(244, 225, 272, 225, 8.6, .6) + DOT(448, 225, 482, 190, 9.2, .6);
+      h += TERM(14, 296, 612, 90, ['<span class="ps">$</span> kubectl logs -f deploy/catalog', 'Found 2 pods, using pod/catalog-mysql-0', '2025-10-06 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0 started.'], { lh: 24, fs: 10.5, ds: [10.6, 12, 13.2] });
+      return h;
+    } },
+  { t: 'Headless Service and DNS', dur: 28,
+    p: 'A normal Service gives one virtual IP. A headless Service (clusterIP: None) gives the Pod IPs directly, and every StatefulSet Pod gets its own stable DNS name.',
+    cmds: ['kubectl run dns-test --image=busybox:1.28 -it --rm', 'nslookup catalog-mysql', 'nslookup catalog-mysql-0.catalog-mysql'],
+    draw() {
+      let h = C(14, 14, 300, 110, `<div style="width:100%"><b>Normal Service</b><small>one virtual IP, then Pods</small><div class="mono" style="margin-top:8px;font-size:12px;background:var(--bg);border-radius:6px;padding:5px 8px">catalog-service → 10.x.x.x</div></div>`, { d: .2, s: 'align-items:flex-start' });
+      h += C(326, 14, 300, 110, `<div style="width:100%"><b>Headless Service</b><small>clusterIP: None</small><div class="mono" style="margin-top:8px;font-size:12px;background:var(--bg);border-radius:6px;padding:5px 8px">catalog-mysql → Pod IPs</div></div>`, { c: 'acc', d: 1.6, s: 'align-items:flex-start' });
+      h += T(14, 146, 612, 'A stable name for each Pod', { c: 'b', d: 3.4 });
+      const B = [[14, 190, 'catalog-mysql-0', 'Pod name'], [218, 130, 'catalog-mysql', 'Headless Service'], [362, 264, 'default.svc.cluster.local', 'Namespace and domain']];
+      B.forEach((b, i) => {
+        h += E(b[0], 176, b[1], 54, 'card col acc', `<b class="mono" style="font-size:${i === 2 ? 13 : 13.5}px">${b[2]}</b>`, { d: 4 + i * 1.6, fx: 'down' });
+        h += T(b[0], 236, b[1], b[3], { c: 'ctr sm mute', d: 4.4 + i * 1.6 });
+      });
+      h += T(206, 184, 14, '.', { c: 'lg', d: 5 }) + T(350, 184, 14, '.', { c: 'lg', d: 6.6 });
+      h += TERM(14, 276, 612, 110, ['<span class="ps">$</span> nslookup catalog-mysql', '<span class="ok">Pod IPs</span> returned directly, no ClusterIP', '<span class="ps">$</span> nslookup catalog-mysql-0.catalog-mysql', '<span class="ok">One Pod IP</span>: the exact Pod you asked for'], { lh: 24, fs: 11.5, ds: [10, 11.4, 13, 14.4] });
+      return h;
+    } },
+  { t: 'Scale up and down in order', dur: 34,
+    p: 'StatefulSet Pods start in order: 0, then 1, then 2. They stop in reverse, highest number first. Scaling MySQL this way gives independent servers, not replication.',
+    cmds: ['kubectl scale statefulset catalog-mysql --replicas=3', 'kubectl get pods -w', 'kubectl scale statefulset catalog-mysql --replicas=1'],
+    draw() {
+      let h = E(14, 14, 300, 28, 'pill l a fx-fade', 'scale to 3: start 0, then 1, then 2', { d: 1.4, s: 'font-size:11.5px' });
+      h += E(326, 14, 300, 28, 'pill l a fx-fade', 'scale to 1: stop 2, then 1', { d: 13.4, s: 'font-size:11.5px' });
+      h += POD(20, 90, 180, 'catalog-mysql-0', { sub: 'Running', d: .6 });
+      ['1', '2'].forEach((n, i) => {
+        const x = 230 + i * 210, t = 2.6 + i * 4.4;
+        h += E(x, 90, 180, 58, 'slot', 'empty', { d: .6, fx: 'fade' });
+        h += POD(x, 90, 180, 'catalog-mysql-' + n, { sub: 'starting', st: '', tone: 'wait', d: t, fx: 'fade' });
+        h += POD(x, 90, 180, 'catalog-mysql-' + n, { sub: 'Running', d: t + 1.8, fx: 'fade' });
+        h += E(x, 90, 180, 58, 'card dash a fx-fade', 'terminated', { d: 15.4 - i * 2.4, s: 'background:var(--stage)' });
+      });
+      h += SVG(AR(200, 119, 230, 119, 2.4, 'ch', .3) + AR(410, 119, 440, 119, 7, 'ch', .3));
+      h += ['0', '1', '2'].map((n, i) => E(20 + i * 210 + 66, 160, 48, 26, 'pill ' + (i ? 'ac' : 'g') + ' a fx-pop', '#' + n, { d: 1 + i * 2.8 })).join('');
+      h += C(14, 216, 612, 60, `<span class="ico">${IC.check}</span><b>Pod 0 always stays. Only higher numbers come and go.</b>`, { d: 18.4 });
+      h += C(14, 294, 612, 92, `<span class="ico" style="color:var(--warn)">${IC.warn}</span><span><b>Not replication</b><small>3 Pods = 3 independent MySQL servers. Copying data between them needs extra setup.</small></span>`, { c: 'warnc', d: 20 });
+      return h;
+    } },
+  { t: 'Delete a Pod: same name, data lost', dur: 32,
+    p: 'Delete catalog-mysql-0 and Kubernetes recreates it with the same name. But this database uses an emptyDir volume, which lives only as long as the Pod. The data is gone. That is why we need real storage later.',
+    cmds: ['kubectl delete pod catalog-mysql-0', 'kubectl get pods', 'kubectl rollout restart deploy/catalog'],
+    draw() {
+      let h = E(14, 24, 330, 250, 'zone', '<span class="zl">Pod: catalog-mysql-0</span>', { d: .1 });
+      const data = `<div style="width:100%"><b>emptyDir volume</b>${[200, 150, 180].map((w, i) => `<div class="a fx-grow" style="--d:${.8 + i * .4}s;margin-top:8px;height:10px;width:${w}px;border-radius:5px;background:var(--ch)"></div>`).join('')}<small style="margin-top:8px">products, tags, ...</small></div>`;
+      h += C(34, 64, 290, 140, data, { d: .4, fx: 'fade', s: 'align-items:flex-start' });
+      h += E(14, 24, 330, 250, 'card pod bad a fx-blip', '<b style="font:600 16px var(--mono)">deleted</b>', { d: 4, t: 2.6, s: 'border-radius:16px' });
+      h += E(14, 24, 330, 250, 'card dash a fx-gone', '', { d: 6.4, s: 'background:var(--stage);border-radius:16px' });
+      h += E(14, 24, 330, 250, 'zone a fx-fade', '<span class="zl">Pod: catalog-mysql-0 (new)</span>', { d: 6.8, s: 'background:var(--surface)' });
+      h += C(34, 64, 290, 140, `<div style="width:100%"><b>emptyDir volume</b><small style="margin-top:8px">empty: database created from scratch</small></div>`, { c: 'badc', d: 7.2, fx: 'fade', s: 'align-items:flex-start' });
+      h += C(364, 24, 262, 76, `<span class="ico">${IC.check}</span><span><b>Same name</b><small>catalog-mysql-0 comes back</small></span>`, { c: 'goodc', d: 8.4, fx: 'left' });
+      h += C(364, 112, 262, 76, `<span class="ico">${IC.x}</span><span><b>Data lost</b><small>emptyDir dies with the Pod</small></span>`, { c: 'badc', d: 10, fx: 'left' });
+      h += C(364, 200, 262, 74, `<span class="ico">${IC.db}</span><span><b>Fix later</b><small>EBS volume + PVC</small></span>`, { c: 'acc', d: 11.6, fx: 'left' });
+      h += CMDCHIP(14, 296, 330, 'kubectl rollout restart deploy/catalog', { d: 13 });
+      h += T(14, 336, 612, 'Restart the app so it reconnects to the new database.', { c: 'sm mute', d: 13.6 });
+      return h;
+    } },
+  { t: 'Look inside the database', dur: 32,
+    p: 'You do not need MySQL on your laptop. Start a temporary client Pod inside the cluster, connect to catalog-mysql, and run SQL. Type the database password when prompted. Then ask the app which database it uses.',
+    cmds: ['kubectl run mysql-client --rm -it --image=mysql:8.0 --restart=Never -- mysql -h catalog-mysql -u catalog_user -p', 'SHOW DATABASES;', 'USE catalogdb;', 'SHOW TABLES;', 'SELECT * FROM products;', 'kubectl port-forward svc/catalog-service 7080:8080', 'http://localhost:7080/topology'],
+    draw() {
+      let h = TERM(14, 14, 340, 250, ['<span class="ps">$</span> mysql -h catalog-mysql -u catalog_user -p', '<span class="dim">Enter password:</span>', '<span class="ps">mysql></span> SHOW DATABASES;', '<span class="ps">mysql></span> USE catalogdb;', '<span class="ps">mysql></span> SHOW TABLES;', '<span class="ps">mysql></span> SELECT * FROM products;', '<span class="ok">rows from the catalog...</span>'], { lh: 30, fs: 11, ds: [.6, 2.4, 3.6, 5.2, 6.8, 8.4, 10.4] });
+      h += POD(370, 14, 256, 'mysql-client', { sub: 'temporary Pod (--rm)', h: 60, d: .3 });
+      h += SVC(370, 100, 256, 'catalog-mysql', 'headless Service', { h: 56, d: 2 });
+      h += POD(370, 182, 256, 'catalog-mysql-0', { sub: 'MySQL 8.0', h: 60, d: 3 });
+      h += SVG(AR(498, 74, 498, 100, 2.4, 'ch', .4) + AR(498, 156, 498, 182, 3.4, 'ch', .4));
+      h += E(14, 282, 612, 104, 'browser', `<div class="bar">localhost:7080/topology</div><div class="mono a fx-type" style="--d:13s;--t:1.6s;padding:12px 16px;font-size:13px;line-height:1.5">{ "databaseEndpoint": "catalog-mysql:3306",<br>&nbsp; "persistenceProvider": "mysql" }</div>`, { d: 12, fx: 'fade' });
+      return h;
+    } },
+  { t: 'The whole picture', dur: 30,
+    p: 'Put it together: a ConfigMap feeds settings to the Deployment, a Service gives its Pods one address, and a StatefulSet with a headless Service runs the database. Next in the course: Secrets for passwords and Storage for data that survives.',
+    cmds: [],
+    draw() {
+      let h = C(14, 70, 88, 60, `<div class="ic">${IC.laptop}</div><b style="font-size:12px">you</b>`, { c: 'col', d: .2 });
+      h += SVC(120, 70, 142, 'Service', 'catalog-service', { h: 60, d: 6, c: 'tiny' });
+      h += E(286, 30, 340, 152, 'zone', '<span class="zl">Deployment: catalog</span>', { d: 2.4 });
+      [0, 1, 2].forEach(i => h += POD(300 + i * 106, 80, 98, 'Pod ' + (i + 1), { h: 52, d: 1 + i * .4, c: 'tiny' }));
+      h += C(14, 226, 220, 70, `<span class="ico">${IC.file}</span><span><b>ConfigMap</b><small>settings</small></span>`, { c: 'acc', d: 8.4 });
+      h += SVC(274, 226, 160, 'Headless', 'catalog-mysql', { h: 70, d: 11, c: 'tiny' });
+      h += E(454, 200, 172, 120, 'zone', '<span class="zl">StatefulSet</span>', { d: 12.4 });
+      h += POD(466, 234, 148, 'catalog-mysql-0', { sub: 'MySQL', h: 60, d: 13, c: 'tiny' });
+      h += SVG(AR(102, 100, 120, 100, 6.4, 'ch', .3) + AR(262, 100, 286, 100, 7, 'ch', .3) + AR(124, 226, 300, 182, 8.8, 'ch', .5) + AR(354, 182, 354, 226, 11.4, 'ch', .5) + AR(434, 261, 466, 261, 12.8, 'ch', .4));
+      ['Pod', 'Deployment', 'Service', 'ConfigMap', 'StatefulSet'].forEach((n, i) => h += E(14 + i * 124, 350, 116, 26, 'pill l a fx-pop', n, { d: [1, 2.4, 6, 8.4, 12.4][i] }));
+      h += T(14, 324, 612, 'Next: Secrets for passwords, Storage for data that survives', { c: 'ctr b acc', d: 16 });
+      return h;
+    } }
  ] }
 ];
+
+
+CH.forEach((c, i) => c.grp = i < 4 ? 'Part 1 · Docker' : 'Part 2 · Kubernetes');
 
 /* ================= player ================= */
 const stagebox = $('#stagebox'), canvas = $('#canvas'), player = $('#player');
@@ -756,17 +1252,18 @@ function fit() { const s = stagebox.clientWidth / 640; canvas.style.transform = 
 new ResizeObserver(fit).observe(stagebox); fit();
 
 function renderChapters() {
-  $('#chapters').innerHTML = CH.map((c, i) => `<button class="chap" type="button" data-n="${i + 1}" data-ci="${i}" aria-current="${i === ci}"><small>${c.n}</small><b>${esc(c.name)}</b><span>${esc(c.blurb)}</span></button>`).join('');
+  let last = '';
+  $('#chapters').innerHTML = CH.map((c, i) => (c.grp !== last ? (last = c.grp, `<p class="grp">${c.grp}</p>`) : '') + `<button class="chap" type="button" data-n="${i + 1}" data-ci="${i}" aria-current="${i === ci}"><small>${c.n}</small><b>${esc(c.name)}</b><span>${esc(c.blurb)}</span></button>`).join('');
 }
 function renderSide() {
   const c = CH[ci];
-  $('#side').innerHTML = `<p class="tag">Folder ${c.n}</p><h2>${esc(c.name)}</h2><p class="blurb">${esc(c.blurb)}</p><h3>Scenes</h3>
+  $('#side').innerHTML = `<p class="tag">${c.grp.split(' · ')[1]} · Folder ${c.n}</p><h2>${esc(c.name)}</h2><p class="blurb">${esc(c.blurb)}</p><h3>Scenes</h3>
     <ol class="outline">${c.scenes.map((s, i) => `<li><button type="button" data-si="${i}" ${i === si ? 'aria-current="step"' : ''}><small>${i + 1}</small><span>${esc(s.t)}</span></button></li>`).join('')}</ol>`;
 }
 function renderScene(restartOnly) {
   const c = CH[ci], s = c.scenes[si];
   document.body.dataset.ch = ci + 1;
-  $('#pnum').textContent = `${c.n}.${si + 1}`;
+  $('#pnum').textContent = `${ci + 1}.${si + 1}`;
   $('#ptitle').textContent = s.t;
   $('#plain').textContent = s.p;
   $('#cmds').innerHTML = s.cmds.length ? s.cmds.map(x => `<div class="cmd"><code>${esc(x)}</code><button class="copy" type="button" data-copy="${esc(x)}">Copy</button></div>`).join('') : '<p class="nocmd">No commands here. Just watch and learn the idea.</p>';
